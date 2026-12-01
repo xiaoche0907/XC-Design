@@ -562,6 +562,47 @@ function initMenu() {
   });
 }
 
+function initPageLoader() {
+  const loader = document.querySelector(".page-loader");
+  const count = loader?.querySelector(".loader-count");
+  const bar = loader?.querySelector(".loader-progress i");
+  if (!loader || !count || !bar) return;
+
+  let finished = false;
+  const start = performance.now();
+  const duration = 1350;
+
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    count.textContent = "100";
+    bar.style.transform = "scaleX(1)";
+    loader.classList.add("is-complete");
+    document.documentElement.classList.add("is-ready");
+    window.setTimeout(() => loader.remove(), 1000);
+  };
+
+  if (reducedMotion) {
+    finish();
+    return;
+  }
+
+  const update = (now) => {
+    const progress = clamp((now - start) / duration, 0, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    count.textContent = String(Math.round(eased * 100)).padStart(2, "0");
+    bar.style.transform = `scaleX(${eased})`;
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    } else {
+      finish();
+    }
+  };
+
+  requestAnimationFrame(update);
+  window.setTimeout(finish, 2400);
+}
+
 function initCursor() {
   const cursor = document.querySelector(".cursor");
   if (!cursor || window.matchMedia("(pointer: coarse)").matches) return;
@@ -1720,6 +1761,7 @@ window.addEventListener("resize", () => {
 
 initHeroCanvas();
 paintAllWorks();
+initPageLoader();
 initMenu();
 initCursor();
 initClickSpark();
