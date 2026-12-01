@@ -1,54 +1,75 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="小彻 Brucetien — AI 视觉设计师。AI 商业视觉、AI 影像、品牌视觉系统与创意技术。THE FUTURE IS ALREADY HERE.">
-  <title>小彻 Brucetien — AI Visual Designer / XC Design</title>
-  <link rel="preload" href="assets/home/unbounded.87cde87457f2.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/home/jetbrains-mono.0e5fd8ca6064.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/home/home.622a2c707f4b.css">
-  <link rel="stylesheet" href="assets/home/storefront-cover.b6b869c615d8.css">
-  <link rel="stylesheet" href="assets/home/ai-apps-entry.e3a070604d20.css">
-  <link rel="stylesheet" href="assets/home/work-apps-stagger.489c3fdb8411.css">
-  <script defer src="assets/home/gsap.9d6dd3499d49.js"></script>
-  <script defer src="assets/home/home.751ceb7bd9af.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#work">跳到作品</a>
-  <div class="cursor-glow" aria-hidden="true"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="小彻 Brucetien — AI 视觉设计师。AI 商业视觉、AI 影像、品牌视觉系统与创意技术。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="favicon.ico?v=xc-1" type="image/x-icon" />
+    <title>小彻 Brucetien — AI Visual Designer / XC Design</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="portfolio.css?v=xc-paper-1" />
+    <link rel="preload" href="xc-works/assets/home/unbounded.87cde87457f2.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="xc-works/assets/home/jetbrains-mono.0e5fd8ca6064.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="xc-top.css?v=1" />
+  </head>
+  <body>
+    <div class="page-loader" aria-hidden="true">
+      <div class="loader-top">
+        <span>XC DESIGN SPACE</span>
+        <span>PORTFOLIO / 2026</span>
+      </div>
+      <div class="loader-center">
+        <span class="loader-word">OPENING</span>
+        <span class="loader-count">00</span>
+      </div>
+      <div class="loader-bottom">
+        <span>AI VISUAL DESIGNER / BASED IN CHINA</span>
+        <span class="loader-progress"><i></i></span>
+      </div>
+    </div>
 
-  <div class="hud-rail" aria-hidden="true">
-    <span class="hud-index" id="hud-index">00</span>
-    <span class="hud-line"></span>
-    <span class="hud-label" id="hud-label">SIGNAL</span>
+    <canvas class="click-spark" aria-hidden="true"></canvas>
+    <div class="cursor" aria-hidden="true"><span>VIEW</span></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+  <a class="xc-skip-link" href="#xc-work">跳到作品</a>
+
+  <div class="xc-hud-rail" aria-hidden="true">
+    <span class="xc-hud-index" id="hud-index">00</span>
+    <span class="xc-hud-line"></span>
+    <span class="xc-hud-label" id="hud-label">SIGNAL</span>
   </div>
 
-  <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="XC Design 首页">
-      <span class="brand-mark">XC<sup>®</sup></span>
-      <span class="brand-sub">DESIGN / BRUCETIEN</span>
+  <header class="xc-nav" id="nav">
+    <a class="xc-brand" href="#top" aria-label="XC Design 首页">
+      <span class="xc-brand-mark">XC<sup>®</sup></span>
+      <span class="xc-brand-sub">DESIGN / BRUCETIEN</span>
     </a>
-    <nav class="nav-links" aria-label="主导航">
-      <a href="#work">作品 <span>WORK</span></a>
-      <a href="#ai-apps">AI 应用 <span>APPS</span></a>
+    <nav class="xc-nav-links" aria-label="主导航">
+      <a href="#xc-work">作品 <span>WORK</span></a>
+      <a href="#xc-ai-apps">AI 应用 <span>APPS</span></a>
       <a href="#about">关于 <span>ABOUT</span></a>
       <a href="#experience">经历 <span>EXPERIENCE</span></a>
       <a href="#contact">联系 <span>CONTACT</span></a>
     </nav>
-    <div class="nav-actions">
-      <span class="nav-status"><i aria-hidden="true"></i> AVAILABLE FOR WORK</span>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+    <div class="xc-nav-actions">
+      <span class="xc-nav-status"><i aria-hidden="true"></i> AVAILABLE FOR WORK</span>
+      <button class="xc-menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
         <span>MENU</span><i></i><i></i>
       </button>
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="xc-mobile-menu" id="mobile-menu" hidden>
     <nav aria-label="移动端导航">
-      <a href="#work"><span>01</span>作品 <em>WORK</em></a>
-      <a href="#ai-apps"><span>02</span>AI 应用 <em>APPS</em></a>
+      <a href="#xc-work"><span>01</span>作品 <em>WORK</em></a>
+      <a href="#xc-ai-apps"><span>02</span>AI 应用 <em>APPS</em></a>
       <a href="#about"><span>03</span>关于 <em>ABOUT</em></a>
       <a href="#experience"><span>04</span>经历 <em>EXPERIENCE</em></a>
       <a href="#contact"><span>05</span>联系 <em>CONTACT</em></a>
@@ -56,60 +77,34 @@
     <p>AI VISUAL DESIGNER / AIGC / MOTION / CREATIVE TECHNOLOGY</p>
   </div>
 
-  <main id="top">
-    <section class="hero" id="hero" data-od-id="hero" data-hud="00" data-hud-label="SIGNAL">
-      <div class="intro" id="intro" aria-label="XC Design 片头">
-        <div class="intro-inner">
-          <div class="intro-top">
-            <span>XC/2026 — SIGNAL TRANSMISSION</span>
-            <span>120 BPM / 00:03</span>
-          </div>
-          <div class="cube-stage" id="cube-stage" aria-hidden="true">
-            <div class="core-cube" id="core-cube">
-              <i class="cf cf-front"></i><i class="cf cf-back"></i><i class="cf cf-right"></i>
-              <i class="cf cf-left"></i><i class="cf cf-top"></i><i class="cf cf-bottom"></i>
-            </div>
-            <div class="shards" id="shards"></div>
-            <div class="intro-emblem" id="intro-emblem">
-              <span class="emblem-label">XC / SIGNAL</span>
-              <strong>XC</strong>
-              <span class="emblem-rule"></span>
-            </div>
-            <span class="scan-beam" id="scan-beam" aria-hidden="true"></span>
-          </div>
-          <div class="intro-bottom">
-            <span class="signal-line" id="signal-line"><i aria-hidden="true"></i> SIGNAL FOUND</span>
-            <span class="intro-coord">AI VISUAL DESIGNER / BRUCETIEN</span>
-          </div>
-          <button class="intro-skip" id="skip-intro" type="button">SKIP INTRO ↗</button>
-        </div>
-      </div>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow hero-reveal">AI VISUAL DESIGNER / BRUCETIEN</p>
-          <h1 class="hero-title">
-            <span class="title-line title-cn hero-reveal">用 AI 拓展边界</span>
-            <span class="title-line title-en hero-reveal">CREATE<br>BEYOND LIMITS.</span>
+    <main>
+    <section class="xc-hero" id="top" aria-labelledby="xc-hero-title" data-hud="00" data-hud-label="SIGNAL">
+      <div class="xc-hero-grid">
+        <div class="xc-hero-copy">
+          <p class="xc-eyebrow">AI VISUAL DESIGNER / BRUCETIEN</p>
+          <h1 class="xc-hero-title" id="xc-hero-title">
+            <span class="xc-title-line xc-title-cn">用 AI 拓展边界</span>
+            <span class="xc-title-line xc-title-en">CREATE<br>BEYOND LIMITS.</span>
           </h1>
-          <p class="hero-lede hero-reveal">探索生成图像、动态影像与视觉设计。<br>以 AI 扩展边界，也以判断、秩序与细节完成表达。</p>
-          <div class="hero-actions hero-reveal">
-            <a class="btn btn-primary" href="#work">EXPLORE MY WORK <span>↗</span></a>
-            <button class="btn btn-ghost" type="button" data-showreel-open>PLAY SHOWREEL <span class="play-icon">▶</span></button>
+          <p class="xc-hero-lede">探索生成图像、动态影像与视觉设计。<br>以 AI 扩展边界，也以判断、秩序与细节完成表达。</p>
+          <div class="xc-hero-actions">
+            <a class="xc-btn xc-btn-primary" href="#xc-work">EXPLORE MY WORK <span>↗</span></a>
+            <button class="xc-btn xc-btn-ghost" type="button" data-showreel-open>PLAY SHOWREEL <span class="xc-play-icon">▶</span></button>
           </div>
-          <div class="hero-meta hero-reveal">
+          <div class="xc-hero-meta">
             <span>BASED IN CHINA</span>
             <span>OPEN TO OPPORTUNITIES</span>
             <span>PORTFOLIO © 2026</span>
           </div>
         </div>
 
-        <figure class="hero-portrait hero-reveal" data-tilt data-parallax="0.04">
-          <div class="portrait-frame">
-            <img src="assets/avatar-brucetien-hero.jpg" width="560" height="1120" alt="小彻 Brucetien 的个人肖像" fetchpriority="high">
-            <span class="portrait-scan" aria-hidden="true"></span>
-            <span class="portrait-corner portrait-corner--tl" aria-hidden="true"></span>
-            <span class="portrait-corner portrait-corner--br" aria-hidden="true"></span>
+        <figure class="xc-hero-portrait">
+          <div class="xc-portrait-frame">
+            <img src="xc-works/assets/avatar-brucetien-black-jacket.jpg" width="1086" height="1448" alt="小彻 Brucetien 的个人肖像" fetchpriority="high">
+            <span class="xc-portrait-scan" aria-hidden="true"></span>
+            <span class="xc-portrait-corner xc-portrait-corner--tl" aria-hidden="true"></span>
+            <span class="xc-portrait-corner xc-portrait-corner--br" aria-hidden="true"></span>
           </div>
           <figcaption>
             <span>SUBJECT / XC-01</span>
@@ -118,301 +113,697 @@
         </figure>
       </div>
 
-      <div class="hero-footer">
-        <div class="hero-marquee" aria-hidden="true">
-          <div class="marquee-track">
+      <div class="xc-hero-footer">
+        <div class="xc-hero-marquee" aria-hidden="true">
+          <div class="xc-marquee-track">
             <span>AI VISUAL DESIGN</span><b>✳</b><span>AIGC</span><b>✳</b><span>MOTION</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b>
             <span>AI VISUAL DESIGN</span><b>✳</b><span>AIGC</span><b>✳</b><span>MOTION</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b>
           </div>
         </div>
-        <a class="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><i aria-hidden="true"></i></a>
+        <a class="xc-scroll-cue" href="#xc-work"><span>SCROLL TO EXPLORE</span><i aria-hidden="true"></i></a>
       </div>
     </section>
 
-    <section class="work" id="work" data-od-id="work" data-hud="01" data-hud-label="SELECTED WORK">
-      <div class="section-head">
-        <div class="section-kicker reveal">
-          <span class="kicker-index">01</span>
-          <span>SELECTED WORK / 八个方向</span>
+      <section class="index-desk" id="index" aria-labelledby="index-title">
+        <div class="index-desk-grid" aria-hidden="true"></div>
+        <div class="index-desk-glow" aria-hidden="true"></div>
+        <div class="index-backdrop" aria-hidden="true">
+          <svg
+            class="index-backdrop-orbits"
+            viewBox="0 0 1600 1000"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <ellipse cx="905" cy="484" rx="745" ry="252" transform="rotate(-14 905 484)" />
+            <ellipse cx="905" cy="484" rx="632" ry="342" transform="rotate(17 905 484)" />
+            <path d="M223 105C582 -35 1293 74 1514 375C1605 502 1515 749 1200 861" />
+            <path d="M51 404C337 175 745 169 1078 270C1383 363 1550 579 1441 781" />
+          </svg>
+          <span class="index-backdrop-script">Portfolio</span>
+          <span class="index-backdrop-year">20<br />26</span>
+          <span class="index-backdrop-star index-backdrop-star-a"></span>
+          <span class="index-backdrop-star index-backdrop-star-b"></span>
+          <p class="index-backdrop-note index-backdrop-note-left">
+            VISUAL<br />DESIGN<br />PORTFOLIO
+          </p>
+          <p class="index-backdrop-note index-backdrop-note-right">
+            IDEAS<br />INTO<br />VISUAL<br />REALITY
+          </p>
+          <p class="index-backdrop-place">BASED IN<br />CHINA</p>
+          <div class="index-backdrop-meta">
+            <p><span>CREATE.SITE</span>创作 / 设计</p>
+            <p><span>VOL.02</span>视觉 / 交互</p>
+            <p><span>2026</span>探索 / 记录</p>
+            <p><span>EDITION</span>品牌 / 故事</p>
+            <p><span>SITE</span>小彻 / 个人作品集</p>
+          </div>
+          <p class="index-backdrop-micro">TURN IDEAS<br />INTO VISUAL REALITY</p>
         </div>
-        <div class="section-heading">
-          <h2 class="display-line reveal">WORK<br><em>作品</em></h2>
-          <p class="section-intro reveal">好的设计不只需要好看，<br>更需要准确地传递信息。</p>
+
+        <div class="index-desk-top">
+          <span><i></i> TABLE OF CONTENTS / 目录</span>
+          <span>04 FILES / PORTFOLIO 2026</span>
         </div>
-        <div class="section-side reveal">
-          <p>Eight directions across AI production, film, brand systems, packaging, campaign, type, storefront and AI applications.</p>
-          <span class="mono">AIGC · IMAGE · FILM · IDENTITY · SYSTEM</span>
+
+        <h2 class="visually-hidden" id="index-title">作品目录</h2>
+
+        <svg class="index-paper-filters" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="index-paper-warm" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+              <feComponentTransfer in="SourceGraphic" result="warm-paper">
+                <feFuncR type="linear" slope="1.06035" />
+                <feFuncG type="linear" slope="1.06987" />
+                <feFuncB type="linear" slope="1.08072" />
+              </feComponentTransfer>
+              <feFlood x="0.045" y="0.144" width="0.914" height="0.445" flood-color="white" result="artwork-region" />
+              <feComposite in="SourceGraphic" in2="artwork-region" operator="in" result="original-artwork" />
+              <feComposite in="original-artwork" in2="warm-paper" operator="over" />
+            </filter>
+          </defs>
+        </svg>
+
+        <div class="index-stage">
+          <div class="index-papers" id="index-papers" aria-hidden="true">
+            <a
+              class="index-paper"
+              href="#signal-grid"
+              draggable="false"
+              data-cursor="VIEW"
+              aria-label="浏览 UI 设计分类"
+            >
+              <span class="index-paper-sheet index-paper-sheet-img">
+                <img
+                  src="assets/index-01.png"
+                  alt="01 UI设计 2026 / app项目设计 / 网页设计 / 动效设计"
+                  draggable="false"
+                />
+              </span>
+            </a>
+
+            <a
+              class="index-paper"
+              href="#signal-grid"
+              draggable="false"
+              data-cursor="VIEW"
+              aria-label="浏览平面设计分类"
+            >
+              <span class="index-paper-sheet index-paper-sheet-img">
+                <img
+                  src="assets/index-02.png"
+                  alt="02 平面设计 2026 / 品牌设计 / ip设计 / 包装设计"
+                  draggable="false"
+                />
+              </span>
+            </a>
+
+            <a
+              class="index-paper"
+              href="#signal-grid"
+              draggable="false"
+              data-cursor="VIEW"
+              aria-label="浏览电商设计分类"
+            >
+              <span class="index-paper-sheet index-paper-sheet-img">
+                <img
+                  src="assets/index-03.png"
+                  alt="03 电商设计 2026 / 国内外电商设计 / H5设计"
+                  draggable="false"
+                />
+              </span>
+            </a>
+
+            <a
+              class="index-paper"
+              href="#signal-grid"
+              draggable="false"
+              data-cursor="VIEW"
+              aria-label="浏览其他设计分类"
+            >
+              <span class="index-paper-sheet index-paper-sheet-img">
+                <img
+                  src="assets/index-04.png"
+                  alt="04 其他设计 2026 / 字体设计 / 海报设计 / 三维设计"
+                  draggable="false"
+                />
+              </span>
+            </a>
+          </div>
+
+          <button
+            class="index-folder"
+            type="button"
+            aria-expanded="false"
+            aria-controls="index-papers"
+            aria-label="打开作品目录"
+            data-cursor="OPEN"
+          >
+            <span class="index-folder-papers" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <img class="index-folder-img" src="assets/folder.png" alt="" draggable="false" />
+            <img
+              class="index-folder-empty"
+              src="assets/folder-empty.png"
+              alt=""
+              draggable="false"
+            />
+          </button>
+        </div>
+
+        <div class="index-desk-foot">
+          <span>SELECTED WORKS / 2024—2026</span>
+          <span class="index-foot-open">CLICK THE PACKAGE TO OPEN <i>↗</i></span>
+          <span class="index-foot-close">CLICK AGAIN TO CLOSE <i>↙</i></span>
+        </div>
+      </section>
+
+      <section class="featured" id="featured" aria-labelledby="featured-title">
+        <div class="featured-heading">
+          <div class="featured-kicker">
+            <span><i></i> SELECTED WORLDS / 2024—2026</span>
+            <span>SCROLL / DISCOVER</span>
+          </div>
+          <h2 id="featured-title" class="reveal">
+            VISUAL<br /><span>WORLDS</span>
+          </h2>
+          <p class="reveal">
+            四种关于人工、自然与物质性的视觉想象，<br />
+            在同一个引力场中展开。
+          </p>
+        </div>
+
+        <div class="showcase-stage">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="fan-orbit" aria-hidden="true">
+            <span></span>
+          </div>
+
+          <div class="fan-deck" id="fan-deck"></div>
+        </div>
+
+        <div class="featured-footer">
+          <span>14 PROJECTS / 01 ARCHIVE</span>
+          <span>HOVER · SELECT · EXPLORE</span>
+          <a href="#xc-work">查看小彻作品 <i>↓</i></a>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>AI IMAGE</span><i>✳</i><span>BRAND VISION</span><i>✳</i><span>CREATIVE DIRECTION</span><i>✳</i>
+          <span>AI IMAGE</span><i>✳</i><span>BRAND VISION</span><i>✳</i><span>CREATIVE DIRECTION</span><i>✳</i>
         </div>
       </div>
 
-      <div class="work-grid">
-        <a class="work-card work-card--commercial reveal" href="work-ai-commercial.html" target="_blank" rel="noopener" style="--ratio:1.599">
-          <figure class="work-media">
-            <img src="assets/work-categories/cover-ai-commercial-art-v2.webp" width="1586" height="992" alt="AI 商业视觉实验编辑拼贴封面" loading="lazy">
-            <span class="work-scan" aria-hidden="true"></span>
-            <span class="work-tag">01 / AI PRODUCTION</span>
-            <span class="work-open">VIEW PROJECT ↗</span>
-          </figure>
-          <div class="work-meta">
+      <section class="manifesto section-shell" id="about" aria-labelledby="about-title">
+        <div class="section-index reveal">
+          <span>[ 01 ]</span>
+          <span>ABOUT / APPROACH</span>
+        </div>
+
+        <div class="manifesto-body">
+          <p class="eyebrow reveal">DESIGNING WITH INTELLIGENCE</p>
+          <h2 class="manifesto-title reveal" id="about-title">
+            设计是<span class="outline-word">判断</span>，<br />
+            也是<span class="serif-accent">沟通。</span>
+          </h2>
+          <p class="manifesto-copy reveal">
+            4 年跨境电商视觉经验，近两年专注 AIGC 商业视觉。从 Amazon 主图、Listing 与 A+ 页面，到服装、箱包和户外产品的 AI 场景与模特图，我将生成、精修与页面设计串成完整的商业交付流程。
+          </p>
+        </div>
+
+        <div class="capability-list" id="experience" aria-label="经历与能力">
+          <article class="capability reveal">
+            <span>[ 01 ]</span>
             <div>
-              <h3><span class="split">AI 商业视觉</span></h3>
-              <p>AIGC · E-commerce · Commercial Visual</p>
+              <h3>4 年跨境电商视觉</h3>
+              <p>Amazon 主图 / Listing / A+ 页面</p>
             </div>
-            <span class="work-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-
-        <a class="work-card work-card--film reveal" href="work-ai-film.html" target="_blank" rel="noopener" style="--ratio:1.599">
-          <figure class="work-media">
-            <img src="assets/work-categories/cover-ai-film-art-v2.webp" width="1586" height="992" alt="AI 影像横版视觉封面" loading="lazy">
-            <span class="work-scan" aria-hidden="true"></span>
-            <span class="work-tag">02 / AI FILM</span>
-            <span class="work-open">VIEW PROJECT ↗</span>
-          </figure>
-          <div class="work-meta">
+            <span class="capability-icon">↗</span>
+          </article>
+          <article class="capability reveal">
+            <span>[ 02 ]</span>
             <div>
-              <h3><span class="split">AI 影像</span></h3>
-              <p>AI Video · Motion · Storyboard</p>
+              <h3>AIGC 商业视觉</h3>
+              <p>ComfyUI / AI 场景与模特图 / Photoshop 精修</p>
             </div>
-            <span class="work-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-
-        <a class="work-card work-card--brand reveal" href="work-brand.html" target="_blank" rel="noopener" style="--ratio:1.503">
-          <figure class="work-media">
-            <img src="assets/work-categories/cover-brand-art-v1.webp" width="1537" height="1023" alt="品牌视觉系统实验品牌封面" loading="lazy">
-            <span class="work-scan" aria-hidden="true"></span>
-            <span class="work-tag">03 / BRAND</span>
-            <span class="work-open">VIEW PROJECT ↗</span>
-          </figure>
-          <div class="work-meta">
+            <span class="capability-icon">↗</span>
+          </article>
+          <article class="capability reveal">
+            <span>[ 03 ]</span>
             <div>
-              <h3><span class="split">品牌视觉系统</span></h3>
-              <p>Identity · Retail · Visual System</p>
+              <h3>MOTION & FILM</h3>
+              <p>动态视觉 / AI 短片 / 品牌内容</p>
             </div>
-            <span class="work-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-
-        <a class="work-card work-card--packaging reveal" href="work-packaging.html" target="_blank" rel="noopener" style="--ratio:1.599">
-          <figure class="work-media">
-            <img src="assets/work-categories/cover-packaging-art-v1.webp" width="1586" height="992" alt="包装与电商视觉实验商业封面" loading="lazy">
-            <span class="work-scan" aria-hidden="true"></span>
-            <span class="work-tag">04 / PACKAGING</span>
-            <span class="work-open">VIEW PROJECT ↗</span>
-          </figure>
-          <div class="work-meta">
+            <span class="capability-icon">↗</span>
+          </article>
+          <article class="capability reveal">
+            <span>[ 04 ]</span>
             <div>
-              <h3><span class="split">包装与电商视觉</span></h3>
-              <p>Packaging · Product · Detail Page</p>
+              <h3>数据反馈与迭代</h3>
+              <p>A/B 测试 / CTR 与 CVR / 商品主图与卖点优化</p>
             </div>
-            <span class="work-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-
-        <a class="work-card work-card--campaign reveal" href="work-campaign.html" target="_blank" rel="noopener" style="--ratio:1.776">
-          <figure class="work-media">
-            <img src="assets/work-categories/cover-campaign-art-v5.webp" width="1672" height="941" alt="海报与活动视觉横版压印海报封面" loading="lazy">
-            <span class="work-scan" aria-hidden="true"></span>
-            <span class="work-tag">05 / CAMPAIGN</span>
-            <span class="work-open">VIEW PROJECT ↗</span>
-          </figure>
-          <div class="work-meta">
-            <div>
-              <h3><span class="split">海报与活动视觉</span></h3>
-              <p>Poster · Event · Campaign Design</p>
-            </div>
-            <span class="work-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-
-        <a class="work-card work-card--logo reveal" href="work-logo-type.html" target="_blank" rel="noopener" style="--ratio:1.333">
-          <figure class="work-media">
-            <img src="assets/work-categories/cover-logo-type-art-v3.webp" width="1920" height="1440" alt="Logo 与字体设计横版封面" loading="lazy">
-            <span class="work-scan" aria-hidden="true"></span>
-            <span class="work-tag">06 / LOGO &amp; TYPE</span>
-            <span class="work-open">VIEW PROJECT ↗</span>
-          </figure>
-          <div class="work-meta">
-            <div>
-              <h3><span class="split">Logo 与字体设计</span></h3>
-              <p>Logo · Typography · Lettering</p>
-            </div>
-            <span class="work-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-        <a class="work-card work-card--storefront reveal" href="work-storefront.html" target="_blank" rel="noopener" style="--ratio:1.6">
-          <figure class="work-media">
-            <img src="assets/cases-optimized/storefront/cover-storefront.webp?v=2" width="720" height="450" alt="店铺主页设计作品封面，展示 Zalmeno 滑板主题店铺首屏" loading="lazy" decoding="async">
-            <span class="work-scan" aria-hidden="true"></span>
-            <span class="work-tag">07 / STOREFRONT</span>
-            <span class="work-open">VIEW PROJECT ↗</span>
-          </figure>
-          <div class="work-meta">
-            <div>
-              <h3><span class="split">店铺主页设计</span></h3>
-              <p>Storefront · Homepage · E-commerce</p>
-            </div>
-            <span class="work-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-        <a class="work-card work-card--apps reveal" id="ai-apps" href="work-ai-apps.html" target="_blank" rel="noopener" style="--ratio:1.778">
-          <figure class="work-media">
-            <img src="assets/ai-apps/xcstudio-poster.webp" width="1280" height="720" alt="AI 应用：境彻 XCstudio 与 LifePS 插件产品演示" loading="lazy" decoding="async">
-            <span class="work-scan" aria-hidden="true"></span>
-            <span class="work-tag">08 / AI APPS</span>
-            <span class="work-open">查看应用 ↗</span>
-          </figure>
-          <div class="work-meta"><div><h3><span class="split">AI 应用</span></h3><p>境彻 XCstudio · LifePS 插件 · 自主研发</p></div><span class="work-arrow" aria-hidden="true">↗</span></div>
-        </a>
-      </div>
-    </section>
-
-
-    <section class="showreel-section" id="showreel" data-od-id="showreel" data-hud="03" data-hud-label="SHOWREEL">
-      <div class="showreel-copy reveal">
-        <span class="section-kicker"><span class="kicker-index">03</span><span>SHOWREEL / 2026</span></span>
-        <h2 class="showreel-title">20 SEC<br><em>120 BPM</em></h2>
-        <p>一支关于信号、创造与系统的短篇。所有作品画面均来自真实项目。</p>
-        <button class="btn btn-light" type="button" data-showreel-open>PLAY SHOWREEL <span class="play-icon">▶</span></button>
-        <span class="mono showreel-note">SOUND ON DEMAND / 1920 × 1080 / 30 FPS</span>
-      </div>
-      <button class="showreel-poster reveal" type="button" data-showreel-open aria-label="播放 XC Design 2026 Showreel">
-        <span class="poster-grid" aria-hidden="true"></span>
-        <span class="poster-meta">XC/2026 — TRANSMISSION 20/20</span>
-        <span class="poster-word">THE<br>FUTURE</span>
-        <span class="poster-line">IS ALREADY <em>HERE.</em></span>
-        <span class="poster-play" aria-hidden="true">▶</span>
-        <span class="poster-foot">PLAY SHOWREEL / 00:20</span>
-      </button>
-    </section>
-
-    <section class="about" id="about" data-od-id="about" data-hud="04" data-hud-label="ABOUT">
-      <div class="about-grid">
-        <div class="about-aside reveal">
-          <span class="section-kicker"><span class="kicker-index">04</span><span>ABOUT / 关于</span></span>
-          <p class="mono">DESIGN IS JUDGEMENT.<br>DESIGN IS COMMUNICATION.</p>
-          <figure class="about-portrait">
-            <img src="assets/about-character.png" width="941" height="1672" alt="小彻 Brucetien 的未来感机能少年形象" loading="lazy" decoding="async">
-            <figcaption>BRUCETIEN / XC DESIGN</figcaption>
-          </figure>
+            <span class="capability-icon">↗</span>
+          </article>
         </div>
-        <div class="about-main">
-          <h2 class="about-statement reveal">设计是判断，<br>也是沟通。</h2>
-          <p class="about-lede reveal">4 年跨境电商视觉经验，近两年专注 AIGC 商业视觉。</p>
-          <p class="about-body reveal">从 Amazon 主图、Listing 与 A+ 页面，到服装、箱包和户外产品的 AI 场景与模特图，我将生成、精修与页面设计串成完整的商业交付流程。</p>
-          <div class="keyword-row reveal" aria-label="设计关键词">
-            <span>Amazon 电商视觉</span>
-            <span>ComfyUI 工作流</span>
-            <span>Photoshop 精修</span>
-            <span>数据反馈与迭代</span>
-          </div>
-        </div>
-      </div>
+      </section>
 
-      <div class="process">
-        <div class="process-head reveal">
-          <span class="section-kicker"><span class="kicker-index">05</span><span>METHOD / 工作方式</span></span>
-          <p>从理解问题，到建立视觉系统。</p>
-        </div>
-        <ol class="process-grid">
-          <li class="reveal"><span>01</span><h3>理解</h3><p>目标、受众与信息层级</p></li>
-          <li class="reveal"><span>02</span><h3>探索</h3><p>概念、图像与形式语言</p></li>
-          <li class="reveal"><span>03</span><h3>设计</h3><p>系统、细节与应用场景</p></li>
-          <li class="reveal"><span>04</span><h3>交付</h3><p>整理、规范与持续迭代</p></li>
-        </ol>
-      </div>
-    </section>
+      <section class="statement" aria-label="设计理念">
+        <p class="statement-kicker reveal">THE CORE BELIEF</p>
+        <blockquote class="reveal">
+          Ideas give us<br />
+          <span>infinite possibilities.</span><br />
+          Design gives them <em>form.</em>
+        </blockquote>
+        <p class="statement-cn reveal">想法带来无限可能，设计使之成型。</p>
+        <span class="statement-mark" aria-hidden="true">✳</span>
+      </section>
 
-    <section class="experience" id="experience" data-od-id="experience" data-hud="05" data-hud-label="EXPERIENCE">
-      <div class="experience-head">
-        <span class="section-kicker reveal"><span class="kicker-index">06</span><span>EXPERIENCE / 经历与能力</span></span>
-        <h2 class="reveal">经历与能力<br><em>Experience &amp; Skills</em></h2>
-        <p class="mono reveal">AI VISUAL DESIGNER / GRAPHIC DESIGN / CREATIVE TECHNOLOGY</p>
-      </div>
-      <div class="experience-grid">
-        <article class="experience-card reveal">
-          <div class="exp-top"><span>E-COMMERCE</span><i aria-hidden="true"></i></div>
-          <h3>4 年跨境电商<br>主图 · Listing · A+</h3>
-          <p>覆盖商品主图、A+ 页面、场景图与模特上身图，熟悉欧美市场视觉规范和移动端展示要求，让画面吸引力与商品信息保持一致。</p>
-          <a href="work-packaging.html#case-amazon">查看亚马逊作品 ↗</a>
-        </article>
-        <article class="experience-card reveal">
-          <div class="exp-top"><span>AIGC WORKFLOW</span><i aria-hidden="true"></i></div>
-          <h3>近两年专注 AIGC<br>从生成到精修</h3>
-          <p>以 ComfyUI 与 Stable Diffusion 为核心，结合 LoRA / ControlNet 控制人物、姿态与构图，再用 Photoshop 精修商品、材质和细节。</p>
-          <a href="work-ai-commercial.html">查看 AI 商业视觉 ↗</a>
-        </article>
-        <article class="experience-card reveal">
-          <div class="exp-top"><span>ITERATION</span><i aria-hidden="true"></i></div>
-          <h3>数据反馈驱动<br>让视觉服务转化</h3>
-          <p>结合竞品 Review 痛点、平台规则与 A/B 测试迭代主图及卖点表达，关注 CTR / CVR；用飞书多维表格组织需求、素材和验收流程。</p>
-          <a href="work-packaging.html#case-ecommerce">查看电商详情设计 ↗</a>
-        </article>
-      </div>
-      <details class="strengths-details reveal">
-        <summary>查看完整能力与工作流</summary>
-        <dl>
-          <div>
-            <dt>商品与人物视觉</dt>
-            <dd>承接服装、箱包、户外品类的 AI 模特图、换装、Lookbook、Banner 与电商页面。通过 Photoshop 人像与面料精修，处理错色、穿模、细节错位和质感失真，关注实物色彩与上架展示的一致性。</dd>
-          </div>
-          <div>
-            <dt>动态与三维素材</dt>
-            <dd>使用即梦、可灵制作 10–15 秒服装展示、动态分镜与短视频素材，并结合 Blender 完成基础建模与渲染，补充商品从静态到动态的展示方式。</dd>
-          </div>
-          <div>
-            <dt>流程与交付效率</dt>
-            <dd>独立完成产品图分析、模特与场景设定、光影规划、提示词编写、出图筛选与后期修正；结合 AI Agent 辅助分析与提示词优化，通过 AIGC 流程减少外拍、选模、搭景和反复修图环节。</dd>
-          </div>
-        </dl>
-      </details>
-      <div class="experience-scan" aria-hidden="true"><span>SCANNING CAPABILITIES</span><b></b></div>
-    </section>
+      <section class="signal xc-signal" id="xc-work" aria-labelledby="xc-work-title">
+        <span id="work" class="legacy-work-anchor" aria-hidden="true"></span>
+        <div class="signal-heading reveal">
+          <p class="work-label">XC DESIGN / BRUCETIEN</p>
+          <h2 id="xc-work-title">小彻作品集</h2>
+        </div>
 
-    <section class="contact" id="contact" data-od-id="contact" data-hud="06" data-hud-label="CONTACT">
-      <div class="contact-head">
-        <span class="section-kicker reveal"><span class="kicker-index">07</span><span>CONTACT / 联系</span></span>
-        <p class="contact-lead reveal">有合适的项目或职位？</p>
-        <h2 class="contact-title reveal">让我们聊聊<br><em>LET'S WORK TOGETHER.</em></h2>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-actions reveal">
-          <a class="contact-phone" href="tel:15011895035">150 1189 5035 <span>↗</span></a>
-          <button class="btn btn-light" id="copy-phone" type="button" data-phone="15011895035">COPY NUMBER <span>⧉</span></button>
-          <p>如果作品气质合适，欢迎直接电话或微信联系我。</p>
-          <span class="mono">OPEN TO OPPORTUNITIES / BASED IN CHINA</span>
+        <div class="signal-grid">
+          <article class="signal-card reveal">
+            <span class="signal-tag">01 / AI PRODUCTION</span>
+            <h3>AI 商业视觉</h3>
+            <p>AIGC · E-commerce · Commercial Visual</p>
+            <div class="signal-media signal-media-photo">
+              <img src="xc-works/assets/work-categories/cover-ai-commercial-art-v2.webp" width="1586" height="992" alt="AI 商业视觉实验编辑拼贴封面" loading="lazy" decoding="async" />
+            </div>
+            <a class="signal-more" href="xc-works/work-ai-commercial.html" aria-label="查看AI 商业视觉作品">查看作品 <i aria-hidden="true">→</i></a>
+          </article>
+
+          <article class="signal-card reveal">
+            <span class="signal-tag">02 / AI FILM</span>
+            <h3>AI 影像</h3>
+            <p>AI Video · Motion · Storyboard</p>
+            <div class="signal-media signal-media-photo">
+              <img src="xc-works/assets/work-categories/cover-ai-film-art-v2.webp" width="1586" height="992" alt="AI 影像横版视觉封面" loading="lazy" decoding="async" />
+            </div>
+            <a class="signal-more" href="xc-works/work-ai-film.html" aria-label="查看AI 影像作品">查看作品 <i aria-hidden="true">→</i></a>
+          </article>
+
+          <article class="signal-card reveal">
+            <span class="signal-tag">03 / BRAND</span>
+            <h3>品牌视觉系统</h3>
+            <p>Identity · Retail · Visual System</p>
+            <div class="signal-media signal-media-photo">
+              <img src="xc-works/assets/work-categories/cover-brand-art-v1.webp" width="1537" height="1023" alt="品牌视觉系统实验品牌封面" loading="lazy" decoding="async" />
+            </div>
+            <a class="signal-more" href="xc-works/work-brand.html" aria-label="查看品牌视觉系统作品">查看作品 <i aria-hidden="true">→</i></a>
+          </article>
+
+          <article class="signal-card reveal">
+            <span class="signal-tag">04 / PACKAGING</span>
+            <h3>包装与电商视觉</h3>
+            <p>Packaging · Product · Detail Page</p>
+            <div class="signal-media signal-media-photo">
+              <img src="xc-works/assets/work-categories/cover-packaging-art-v1.webp" width="1586" height="992" alt="包装与电商视觉实验商业封面" loading="lazy" decoding="async" />
+            </div>
+            <a class="signal-more" href="xc-works/work-packaging.html" aria-label="查看包装与电商视觉作品">查看作品 <i aria-hidden="true">→</i></a>
+          </article>
+
+          <article class="signal-card reveal">
+            <span class="signal-tag">05 / CAMPAIGN</span>
+            <h3>海报与活动视觉</h3>
+            <p>Poster · Event · Campaign Design</p>
+            <div class="signal-media signal-media-photo">
+              <img src="xc-works/assets/work-categories/cover-campaign-art-v5.webp" width="1672" height="941" alt="海报与活动视觉横版压印海报封面" loading="lazy" decoding="async" />
+            </div>
+            <a class="signal-more" href="xc-works/work-campaign.html" aria-label="查看海报与活动视觉作品">查看作品 <i aria-hidden="true">→</i></a>
+          </article>
+
+          <article class="signal-card reveal">
+            <span class="signal-tag">06 / LOGO &amp; TYPE</span>
+            <h3>Logo 与字体设计</h3>
+            <p>Logo · Typography · Lettering</p>
+            <div class="signal-media signal-media-photo">
+              <img src="xc-works/assets/work-categories/cover-logo-type-art-v3.webp" width="1920" height="1440" alt="Logo 与字体设计横版封面" loading="lazy" decoding="async" />
+            </div>
+            <a class="signal-more" href="xc-works/work-logo-type.html" aria-label="查看Logo 与字体设计作品">查看作品 <i aria-hidden="true">→</i></a>
+          </article>
+
+          <article class="signal-card reveal">
+            <span class="signal-tag">07 / STOREFRONT</span>
+            <h3>店铺主页设计</h3>
+            <p>Storefront · Homepage · E-commerce</p>
+            <div class="signal-media signal-media-photo">
+              <img src="xc-works/assets/cases-optimized/storefront/cover-storefront.webp?v=2" width="720" height="450" alt="店铺主页设计作品封面，展示 Zalmeno 滑板主题店铺首屏" loading="lazy" decoding="async" />
+            </div>
+            <a class="signal-more" href="xc-works/work-storefront.html" aria-label="查看店铺主页设计作品">查看作品 <i aria-hidden="true">→</i></a>
+          </article>
+
+          <article class="signal-card reveal" id="xc-ai-apps">
+            <span id="ai-apps" class="legacy-work-anchor" aria-hidden="true"></span>
+            <span class="signal-tag">08 / AI APPS</span>
+            <h3>AI 应用</h3>
+            <p>境彻 XCstudio · LifePS 插件 · 自主研发</p>
+            <div class="signal-media signal-media-photo">
+              <img src="xc-works/assets/ai-apps/xcstudio-poster.webp" width="1280" height="720" alt="AI 应用：境彻 XCstudio 与 LifePS 插件产品演示" loading="lazy" decoding="async" />
+            </div>
+            <a class="signal-more" href="xc-works/work-ai-apps.html" aria-label="查看AI 应用作品">查看作品 <i aria-hidden="true">→</i></a>
+          </article>
         </div>
-        <figure class="contact-qr reveal">
-          <div class="qr-frame">
-            <img src="assets/contact-wechat-qr.png" width="585" height="617" alt="小彻的微信二维码" loading="lazy">
+      </section>
+
+      <section class="signal" id="signal" aria-labelledby="signal-title">
+        <div class="signal-heading reveal">
+          <p class="work-label">IMGUIYU / ORIGINAL PORTFOLIO</p>
+          <h2 id="signal-title">IMGUIYU 参考作品</h2>
+        </div>
+
+        <div class="signal-grid" id="signal-grid">
+          <article class="signal-card reveal" style="--accent: #9cff3f; --media: #5fd3b4">
+            <a class="signal-card-hit" href="creative-visuals.html" aria-label="进入创意视觉作品页"></a>
+            <span class="signal-tag"><i>▣</i> Creative Visuals</span>
+            <h3>APP项目设计</h3>
+            <p>通过视觉的展现和优化用户的体验进行最好的呈现</p>
+            <div class="signal-media signal-media-photo">
+              <img
+                src="assets/voyage-app.webp"
+                alt="Voyage 鸥幸 APP 项目设计"
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <a class="signal-more" href="creative-visuals.html">查看作品 <i>→</i></a>
+          </article>
+
+          <article class="signal-card reveal" style="--accent: #e8b04b; --media: #d9a441">
+            <a class="signal-card-hit" href="form-design.html" aria-label="进入网页设计作品页"></a>
+            <span class="signal-tag"><i>▦</i> Form Design</span>
+            <h3>网页设计</h3>
+            <p>以点线面为基底，构建克制而富有层次的视觉体验</p>
+            <div class="signal-media signal-media-photo">
+              <img
+                src="assets/网页项目/web/画板 20.webp"
+                alt="乐柠视觉商业摄影网站设计，雪山背景中的 MacBook 网页展示"
+                width="2400"
+                height="1332"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <a class="signal-more" href="form-design.html">查看作品 <i>→</i></a>
+          </article>
+
+          <article class="signal-card reveal" style="--accent: #8fb7ff; --media: #a5b4fc">
+            <a class="signal-card-hit" href="ip-scenario.html" aria-label="进入画册设计作品页"></a>
+            <span class="signal-tag"><i>▤</i> Brand Brochure</span>
+            <h3>画册设计</h3>
+            <p>以编辑设计梳理企业实力，让信息层级与品牌叙事同步建立</p>
+            <div class="signal-media signal-media-photo">
+              <img
+                src="assets/brochure-design-preview.webp"
+                alt="画册设计成品展示"
+                width="1600"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <a class="signal-more" href="ip-scenario.html">查看作品 <i>→</i></a>
+          </article>
+
+          <article class="signal-card reveal" style="--accent: #7ed957; --media: #d6c24a">
+            <a class="signal-card-hit" href="work-projects.html" aria-label="进入品牌设计及IP设计作品页"></a>
+            <span class="signal-tag"><i>▥</i> Waterfall Collection</span>
+            <h3>品牌设计及IP设计</h3>
+            <p>融合品牌的调性和风格，讲好品牌的故事</p>
+            <div class="signal-media signal-media-photo">
+              <img
+                src="assets/kabuli-brand.webp"
+                alt="Kabuli Headwear 品牌视觉设计"
+                width="1600"
+                height="901"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <a class="signal-more" href="work-projects.html">查看作品 <i>→</i></a>
+          </article>
+
+          <article class="signal-card reveal" style="--accent: #9cff3f; --media: #9cff3f">
+            <a class="signal-card-hit" href="dynamic-vision.html" aria-label="进入动态视觉作品页"></a>
+            <span class="signal-tag"><i>◈</i> Dynamic vision</span>
+            <h3>包装设计</h3>
+            <p>商品载体下的视觉表达与商业转化的研究</p>
+            <div class="signal-media signal-media-photo">
+              <img
+                src="assets/packaging-design-preview.webp"
+                alt="白巧果干系列包装设计展示"
+                width="1600"
+                height="1175"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <a class="signal-more" href="dynamic-vision.html">查看作品 <i>→</i></a>
+          </article>
+
+          <article class="signal-card reveal" style="--accent: #b79cff; --media: #c4a7ff">
+            <a class="signal-card-hit" href="beyond-design.html" aria-label="进入电商设计作品页"></a>
+            <span class="signal-tag"><i>◆</i> E-Commerce Campaign</span>
+            <h3>电商设计</h3>
+            <p>从卖点梳理到详情页视觉，构建连续的商品浏览体验</p>
+            <div class="signal-media signal-media-photo">
+              <img
+                src="assets/ecommerce-design-preview.webp"
+                alt="香氛洗衣详情页设计展示"
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <a class="signal-more" href="beyond-design.html">查看作品 <i>→</i></a>
+          </article>
+        </div>
+      </section>
+
+      <footer class="contact" id="contact">
+        <div class="contact-grid-bg" aria-hidden="true"></div>
+        <div class="contact-sphere" aria-hidden="true"></div>
+
+        <div class="contact-top">
+          <span>CONTACT / 联系</span>
+          <span>AVAILABLE FOR WORK 2026</span>
+        </div>
+
+        <div class="contact-main">
+          <p class="contact-index">05 / CONTACT</p>
+          <a class="contact-title" href="tel:15011895035" aria-label="打电话联系小彻">
+            <span class="contact-title-line">LET'S MAKE IT</span>
+            <span class="contact-title-line contact-title-real"><em>REAL</em></span>
+          </a>
+          <p class="contact-lede">有合适的项目或职位？欢迎直接电话或微信联系我。</p>
+        </div>
+
+        <div class="contact-details">
+          <div class="contact-col">
+            <span class="contact-label">PHONE / 电话</span>
+            <a class="contact-strong" href="tel:15011895035">150 1189 5035</a>
+            <p class="contact-note">合作咨询 · 项目与职位机会</p>
           </div>
-          <figcaption><span>WECHAT / 微信扫码</span><span>XC-2026</span></figcaption>
-        </figure>
-      </div>
-      <footer class="footer">
-        <div class="footer-brand">
-          <strong>XC DESIGN</strong>
-          <span>/ BRUCETIEN</span>
+
+          <div class="contact-col" id="wechat">
+            <span class="contact-label">WECHAT / 微信</span>
+            <a class="contact-qr" href="assets/xc-contact-wechat-qr.png" target="_blank" rel="noopener">
+              <img src="assets/xc-contact-wechat-qr.png" width="585" height="617" alt="小彻的微信二维码，点击查看原图" loading="lazy" />
+            </a>
+            <p class="contact-note">微信扫码添加，请注明来意</p>
+          </div>
+
+          <div class="contact-col">
+            <span class="contact-label">个人信息 / PROFILE</span>
+            <dl class="contact-profile">
+              <div>
+                <dt>身份</dt>
+                <dd>AI 视觉设计师</dd>
+              </div>
+              <div>
+                <dt>方向</dt>
+                <dd>AI 商业视觉 / 跨境电商 / 品牌视觉</dd>
+              </div>
+              <div>
+                <dt>状态</dt>
+                <dd>开放合作与职位机会</dd>
+              </div>
+            </dl>
+          </div>
         </div>
-        <p>AI VISUAL DESIGNER · 2026</p>
-        <a href="#top">BACK TO TOP ↑</a>
+
+        <div class="contact-bottom">
+          <span>XC DESIGN / 小彻 · 参考作品署名 IMGUIYU</span>
+          <span class="contact-quote">AI gives us infinite options. Design gives them <em>meaning.</em></span>
+          <a class="back-to-top" href="#top">BACK TO TOP ↑</a>
+        </div>
       </footer>
-    </section>
-  </main>
+    </main>
 
-  <dialog class="showreel-dialog" id="showreel-dialog" aria-label="XC Design 2026 Showreel">
-    <div class="dialog-inner">
-      <div class="dialog-bar">
-        <span>XC/2026 — SHOWREEL / 120 BPM</span>
-        <button class="dialog-close" id="dialog-close" type="button" aria-label="关闭 Showreel">CLOSE ×</button>
+    <section
+      class="case-study"
+      id="case-study"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="case-title"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <div class="case-scroll" data-case-scroll>
+        <header class="case-bar">
+          <button class="case-back" type="button" data-case-close>
+            <span class="case-back-arrow" aria-hidden="true">←</span>
+            <span>BACK TO INDEX</span>
+          </button>
+          <span class="case-bar-center">
+            <i aria-hidden="true"></i>
+            CASE STUDY
+            <span id="case-progress">01 / 04</span>
+          </span>
+          <button class="case-close" type="button" aria-label="关闭案例" data-case-close>
+            <span>CLOSE</span>
+            <i aria-hidden="true"></i>
+          </button>
+        </header>
+
+        <article class="case-hero">
+          <div class="case-hero-media">
+            <canvas id="case-canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="case-hero-grid" aria-hidden="true"></div>
+          <div class="case-hero-media-top">
+            <span id="case-art-label">AI CAMPAIGN / 01</span>
+            <span>IMG / <span id="case-hero-year">2026</span></span>
+          </div>
+
+          <div class="case-hero-copy">
+            <div class="case-hero-kicker">
+              <span id="case-kicker">AI CAMPAIGN / BRAND WORLD</span>
+              <span id="case-year">2026</span>
+            </div>
+
+            <h2 class="case-title" id="case-title">
+              <span class="case-title-line"><span id="case-title-a">SYNTHETIC</span></span>
+              <span class="case-title-line case-title-line-alt"><span id="case-title-b">BLOOM</span></span>
+            </h2>
+
+            <div class="case-hero-aside">
+              <p class="case-lede" id="case-lede"></p>
+              <div class="case-hero-foot">
+                <span>SCROLL TO EXPLORE</span>
+                <span aria-hidden="true">↓</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <section class="case-concept">
+          <div class="case-section-tag">
+            <span>[ 01 ]</span>
+            <span>CONCEPT &amp; DIRECTION</span>
+          </div>
+          <div class="case-concept-grid">
+            <h3 id="case-concept-title"></h3>
+            <div class="case-concept-copy">
+              <p id="case-para-1"></p>
+              <p id="case-para-2"></p>
+              <blockquote class="case-quote" id="case-quote"></blockquote>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-frames">
+          <div class="case-section-tag">
+            <span>[ 02 ]</span>
+            <span>SELECTED FRAMES</span>
+          </div>
+          <div class="case-frame-grid">
+            <figure class="case-frame case-frame-a">
+              <div class="case-frame-media"><canvas data-case-frame="0" aria-hidden="true"></canvas></div>
+              <figcaption>
+                <span data-case-frame-caption>FRAME 01</span>
+                <span data-case-frame-note>PETAL STUDY</span>
+              </figcaption>
+            </figure>
+            <figure class="case-frame case-frame-b">
+              <div class="case-frame-media"><canvas data-case-frame="1" aria-hidden="true"></canvas></div>
+              <figcaption>
+                <span data-case-frame-caption>FRAME 02</span>
+                <span data-case-frame-note>LIGHT TEST</span>
+              </figcaption>
+            </figure>
+            <figure class="case-frame case-frame-c">
+              <div class="case-frame-media"><canvas data-case-frame="2" aria-hidden="true"></canvas></div>
+              <figcaption>
+                <span data-case-frame-caption>FRAME 03</span>
+                <span data-case-frame-note>SYSTEM DETAIL</span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="case-facts">
+          <div class="case-section-tag">
+            <span>[ 03 ]</span>
+            <span>PROJECT NOTES</span>
+          </div>
+          <div class="case-facts-grid">
+            <dl class="case-spec">
+              <div><dt>YEAR</dt><dd id="case-fact-year">2026</dd></div>
+              <div><dt>ROLE</dt><dd id="case-fact-role"></dd></div>
+              <div><dt>CLIENT</dt><dd id="case-fact-client"></dd></div>
+              <div><dt>SCOPE</dt><dd id="case-fact-scope"></dd></div>
+              <div><dt>TOOLS</dt><dd id="case-fact-tools"></dd></div>
+              <div><dt>STATUS</dt><dd>SELECTED WORK / 2024—2026</dd></div>
+            </dl>
+            <div>
+              <p class="case-tags-label">DISCIPLINES</p>
+              <div class="case-tags" id="case-tags"></div>
+            </div>
+          </div>
+        </section>
+
+        <a class="case-next" href="#signal" data-case-next>
+          <div class="case-next-media">
+            <canvas id="case-next-canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="case-next-copy">
+            <span class="case-next-kicker">NEXT PROJECT <span aria-hidden="true">↗</span></span>
+            <strong class="case-next-title" id="case-next-title"></strong>
+            <span class="case-next-meta" id="case-next-meta"></span>
+          </div>
+        </a>
+
+        <footer class="case-footer">
+          <span>IMGUIYU / AIGC VISUAL DESIGNER</span>
+          <span>PORTFOLIO 2026</span>
+          <button type="button" data-case-top>BACK TO TOP ↑</button>
+        </footer>
       </div>
-      <video id="showreel-video" data-src="assets/home/showreel.337676e03e63.mp4" controls playsinline preload="none"></video>
-      <div class="dialog-foot">
+    </section>
+
+  <dialog class="xc-showreel-dialog" id="showreel-dialog" aria-label="XC Design 2026 Showreel">
+    <div class="xc-dialog-inner">
+      <div class="xc-dialog-bar">
+        <span>XC/2026 — SHOWREEL / 120 BPM</span>
+        <button class="xc-dialog-close" id="dialog-close" type="button" autofocus aria-label="关闭 Showreel">CLOSE ×</button>
+      </div>
+      <video id="showreel-video" data-src="xc-works/assets/home/showreel.337676e03e63.mp4" controls muted playsinline preload="none"></video>
+      <div class="xc-dialog-foot">
         <span>SOUND STARTS MUTED — USE THE PLAYER CONTROLS TO UNMUTE.</span>
         <span>THE FUTURE IS ALREADY HERE.</span>
       </div>
     </div>
   </dialog>
-</body>
+
+    <script src="portfolio.js?v=xc-works-1"></script>
+    <script src="xc-top.js?v=1"></script>
+  </body>
 </html>
