@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Unbounded";
-  src: url("xc-works/assets/home/unbounded.87cde87457f2.ttf") format("truetype");
+  src: url("assets/home/unbounded.87cde87457f2.woff2") format("woff2");
   font-weight: 200 900;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("xc-works/assets/home/jetbrains-mono.0e5fd8ca6064.ttf") format("truetype");
+  src: url("assets/home/jetbrains-mono.0e5fd8ca6064.woff2") format("woff2");
   font-weight: 100 800;
   font-display: swap;
 }

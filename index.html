@@ -13,27 +13,14 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="portfolio.css?v=xc-paper-1" />
-    <link rel="preload" href="xc-works/assets/home/unbounded.87cde87457f2.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="xc-works/assets/home/jetbrains-mono.0e5fd8ca6064.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="xc-top.css?v=1" />
+    <link rel="stylesheet" href="portfolio.css?v=fast-1" />
+    <link rel="preload" href="assets/home/unbounded.87cde87457f2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/home/jetbrains-mono.0e5fd8ca6064.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="xc-top.css?v=fast-1" />
+    <script defer src="portfolio.js?v=fast-1"></script>
+    <script defer src="xc-top.js?v=1"></script>
   </head>
   <body>
-    <div class="page-loader" aria-hidden="true">
-      <div class="loader-top">
-        <span>XC DESIGN SPACE</span>
-        <span>PORTFOLIO / 2026</span>
-      </div>
-      <div class="loader-center">
-        <span class="loader-word">OPENING</span>
-        <span class="loader-count">00</span>
-      </div>
-      <div class="loader-bottom">
-        <span>AI VISUAL DESIGNER / BASED IN CHINA</span>
-        <span class="loader-progress"><i></i></span>
-      </div>
-    </div>
-
     <canvas class="click-spark" aria-hidden="true"></canvas>
     <div class="cursor" aria-hidden="true"><span>VIEW</span></div>
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -101,7 +88,12 @@
 
         <figure class="xc-hero-portrait">
           <div class="xc-portrait-frame">
-            <img src="xc-works/assets/avatar-brucetien-black-jacket.jpg" width="1086" height="1448" alt="小彻 Brucetien 的个人肖像" fetchpriority="high">
+            <img
+              src="assets/home/portfolio-portrait-840.v1.webp"
+              srcset="assets/home/portfolio-portrait-560.v1.webp 560w, assets/home/portfolio-portrait-840.v1.webp 840w, assets/home/portfolio-portrait-1086.v1.webp 1086w"
+              sizes="(max-width: 760px) 375px, (max-width: 980px) 480px, (max-width: 1180px) 495px, 570px"
+              width="840" height="1120" alt="小彻 Brucetien 的个人肖像" fetchpriority="high"
+            />
             <span class="xc-portrait-scan" aria-hidden="true"></span>
             <span class="xc-portrait-corner xc-portrait-corner--tl" aria-hidden="true"></span>
             <span class="xc-portrait-corner xc-portrait-corner--br" aria-hidden="true"></span>
@@ -193,7 +185,8 @@
             >
               <span class="index-paper-sheet index-paper-sheet-img">
                 <img
-                  src="assets/index-01.png"
+                  src="assets/home/portfolio-index-01.v1.webp"
+                  loading="lazy" decoding="async" fetchpriority="low"
                   alt="01 UI设计 2026 / app项目设计 / 网页设计 / 动效设计"
                   draggable="false"
                 />
@@ -209,7 +202,8 @@
             >
               <span class="index-paper-sheet index-paper-sheet-img">
                 <img
-                  src="assets/index-02.png"
+                  src="assets/home/portfolio-index-02.v1.webp"
+                  loading="lazy" decoding="async" fetchpriority="low"
                   alt="02 平面设计 2026 / 品牌设计 / ip设计 / 包装设计"
                   draggable="false"
                 />
@@ -225,7 +219,8 @@
             >
               <span class="index-paper-sheet index-paper-sheet-img">
                 <img
-                  src="assets/index-03.png"
+                  src="assets/home/portfolio-index-03.v1.webp"
+                  loading="lazy" decoding="async" fetchpriority="low"
                   alt="03 电商设计 2026 / 国内外电商设计 / H5设计"
                   draggable="false"
                 />
@@ -241,7 +236,8 @@
             >
               <span class="index-paper-sheet index-paper-sheet-img">
                 <img
-                  src="assets/index-04.png"
+                  src="assets/home/portfolio-index-04.v1.webp"
+                  loading="lazy" decoding="async" fetchpriority="low"
                   alt="04 其他设计 2026 / 字体设计 / 海报设计 / 三维设计"
                   draggable="false"
                 />
@@ -260,10 +256,10 @@
             <span class="index-folder-papers" aria-hidden="true">
               <i></i><i></i><i></i>
             </span>
-            <img class="index-folder-img" src="assets/folder.png" alt="" draggable="false" />
+            <img class="index-folder-img" src="assets/home/portfolio-folder.v1.webp" loading="lazy" decoding="async" fetchpriority="low" alt="" draggable="false" />
             <img
               class="index-folder-empty"
-              src="assets/folder-empty.png"
+              src="assets/home/portfolio-folder-empty.v1.webp" loading="lazy" decoding="async" fetchpriority="low"
               alt=""
               draggable="false"
             />
@@ -803,7 +799,5 @@
     </div>
   </dialog>
 
-    <script src="portfolio.js?v=xc-works-1"></script>
-    <script src="xc-top.js?v=1"></script>
   </body>
 </html>

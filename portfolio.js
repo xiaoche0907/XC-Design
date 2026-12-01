@@ -562,47 +562,6 @@ function initMenu() {
   });
 }
 
-function initPageLoader() {
-  const loader = document.querySelector(".page-loader");
-  const count = loader?.querySelector(".loader-count");
-  const bar = loader?.querySelector(".loader-progress i");
-  if (!loader || !count || !bar) return;
-
-  let finished = false;
-  const start = performance.now();
-  const duration = 1350;
-
-  const finish = () => {
-    if (finished) return;
-    finished = true;
-    count.textContent = "100";
-    bar.style.transform = "scaleX(1)";
-    loader.classList.add("is-complete");
-    document.documentElement.classList.add("is-ready");
-    window.setTimeout(() => loader.remove(), 1000);
-  };
-
-  if (reducedMotion) {
-    finish();
-    return;
-  }
-
-  const update = (now) => {
-    const progress = clamp((now - start) / duration, 0, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    count.textContent = String(Math.round(eased * 100)).padStart(2, "0");
-    bar.style.transform = `scaleX(${eased})`;
-    if (progress < 1) {
-      requestAnimationFrame(update);
-    } else {
-      finish();
-    }
-  };
-
-  requestAnimationFrame(update);
-  window.setTimeout(finish, 2400);
-}
-
 function initCursor() {
   const cursor = document.querySelector(".cursor");
   if (!cursor || window.matchMedia("(pointer: coarse)").matches) return;
@@ -711,7 +670,20 @@ function initFeaturedShowcase() {
   if (!stage) return;
 
   const reveal = () => stage.classList.add("is-visible");
-  if (reducedMotion || !("IntersectionObserver" in window)) {
+  if (!("IntersectionObserver" in window)) {
+    initSpinShutter();
+    reveal();
+    return;
+  }
+
+  const warmup = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    warmup.disconnect();
+    initSpinShutter();
+  }, { rootMargin: "480px 0px" });
+  warmup.observe(stage);
+
+  if (reducedMotion) {
     reveal();
   } else {
     const observer = new IntersectionObserver(
@@ -734,21 +706,21 @@ function initSpinShutter() {
   // 如果 fan-deck 是空的（动态模式），生成 15 张独立卡片
   if (!deck.children.length) {
     const CARD_DATA = [
-      { num: "01 / 15", tag: "BRAND ID",       year: "2026", title: "KABULI\nHEADWEAR",         p: "BRAND · LOGO · LOOKBOOK",    src: "assets/Rectangle 197.png" },
-      { num: "02 / 15", tag: "TRAVEL CAMPAIGN", year: "2026", title: "CITY\nSERIES",             p: "ART DIRECTION · IMAGE",      src: "assets/Rectangle 198.png" },
-      { num: "03 / 15", tag: "PRODUCT SHOT",   year: "2025", title: "HEADWEAR\nSUPPLY",         p: "STILL · COMPOSITION",        src: "assets/Rectangle 199.png" },
-      { num: "04 / 15", tag: "STATION × MS",   year: "2025", title: "POWER\nSTATION",           p: "POSTER · COLLAB",            src: "assets/Rectangle 200.png" },
-      { num: "05 / 15", tag: "PACKAGING",      year: "2025", title: "WHITE CHOCO\nORANGE SLICE", p: "BOX · LABEL · RETOUCH",      src: "assets/Rectangle 201.png" },
-      { num: "06 / 15", tag: "PRODUCT RENDER", year: "2025", title: "XBOX\nELITE",              p: "CGI · HARD SURFACE",         src: "assets/Rectangle 202.png" },
-      { num: "07 / 15", tag: "BRAND FILM",     year: "2024", title: "CRAFTED\nWITH CARE",       p: "MOVIE · STORYBOARD",         src: "assets/Rectangle 203.png" },
-      { num: "08 / 15", tag: "E-COMMERCE",     year: "2024", title: "BAG\nSTORY",               p: "MODEL · PROPS",              src: "assets/Rectangle 204.png" },
-      { num: "09 / 15", tag: "STILL LIFE",     year: "2024", title: "CEREAL\nBOWL",             p: "TABLETOP · LIGHTING",        src: "assets/Rectangle 205.png" },
-      { num: "10 / 15", tag: "3D CONCEPT",     year: "2024", title: "TOY\nWORLD",               p: "CGI · CHARACTER",            src: "assets/Rectangle 206.png" },
-      { num: "11 / 15", tag: "LIFESTYLE",      year: "2023", title: "MORNING\nTABLE",           p: "STILL · COLOR",              src: "assets/Rectangle 207.png" },
-      { num: "12 / 15", tag: "PRODUCT SET",    year: "2023", title: "DESSERT\nARRANGEMENT",     p: "PACK · RENDER",              src: "assets/Rectangle 208.png" },
-      { num: "13 / 15", tag: "PRODUCT VIEW",   year: "2023", title: "SHOE\nDETAIL",             p: "MACRO · RETOUCH",            src: "assets/Rectangle 209.png" },
-      { num: "14 / 15", tag: "INTERIOR SHOT",  year: "2023", title: "DESK\nSETUP",              p: "ENVIRONMENT · LIGHT",        src: "assets/Rectangle 210.png" },
-      { num: "15 / 15", tag: "ARCHIVE",        year: "—",    title: "ALL\nWORKS",               p: "EXPLORE MORE →",             src: "assets/Rectangle 211.png", archive: true },
+      { num: "01 / 15", tag: "BRAND ID",       year: "2026", title: "KABULI\nHEADWEAR",         p: "BRAND · LOGO · LOOKBOOK",    src: "assets/home/portfolio-fan-197.v1.webp" },
+      { num: "02 / 15", tag: "TRAVEL CAMPAIGN", year: "2026", title: "CITY\nSERIES",             p: "ART DIRECTION · IMAGE",      src: "assets/home/portfolio-fan-198.v1.webp" },
+      { num: "03 / 15", tag: "PRODUCT SHOT",   year: "2025", title: "HEADWEAR\nSUPPLY",         p: "STILL · COMPOSITION",        src: "assets/home/portfolio-fan-199.v1.webp" },
+      { num: "04 / 15", tag: "STATION × MS",   year: "2025", title: "POWER\nSTATION",           p: "POSTER · COLLAB",            src: "assets/home/portfolio-fan-200.v1.webp" },
+      { num: "05 / 15", tag: "PACKAGING",      year: "2025", title: "WHITE CHOCO\nORANGE SLICE", p: "BOX · LABEL · RETOUCH",      src: "assets/home/portfolio-fan-201.v1.webp" },
+      { num: "06 / 15", tag: "PRODUCT RENDER", year: "2025", title: "XBOX\nELITE",              p: "CGI · HARD SURFACE",         src: "assets/home/portfolio-fan-202.v1.webp" },
+      { num: "07 / 15", tag: "BRAND FILM",     year: "2024", title: "CRAFTED\nWITH CARE",       p: "MOVIE · STORYBOARD",         src: "assets/home/portfolio-fan-203.v1.webp" },
+      { num: "08 / 15", tag: "E-COMMERCE",     year: "2024", title: "BAG\nSTORY",               p: "MODEL · PROPS",              src: "assets/home/portfolio-fan-204.v1.webp" },
+      { num: "09 / 15", tag: "STILL LIFE",     year: "2024", title: "CEREAL\nBOWL",             p: "TABLETOP · LIGHTING",        src: "assets/home/portfolio-fan-205.v1.webp" },
+      { num: "10 / 15", tag: "3D CONCEPT",     year: "2024", title: "TOY\nWORLD",               p: "CGI · CHARACTER",            src: "assets/home/portfolio-fan-206.v1.webp" },
+      { num: "11 / 15", tag: "LIFESTYLE",      year: "2023", title: "MORNING\nTABLE",           p: "STILL · COLOR",              src: "assets/home/portfolio-fan-207.v1.webp" },
+      { num: "12 / 15", tag: "PRODUCT SET",    year: "2023", title: "DESSERT\nARRANGEMENT",     p: "PACK · RENDER",              src: "assets/home/portfolio-fan-208.v1.webp" },
+      { num: "13 / 15", tag: "PRODUCT VIEW",   year: "2023", title: "SHOE\nDETAIL",             p: "MACRO · RETOUCH",            src: "assets/home/portfolio-fan-209.v1.webp" },
+      { num: "14 / 15", tag: "INTERIOR SHOT",  year: "2023", title: "DESK\nSETUP",              p: "ENVIRONMENT · LIGHT",        src: "assets/home/portfolio-fan-210.v1.webp" },
+      { num: "15 / 15", tag: "ARCHIVE",        year: "—",    title: "ALL\nWORKS",               p: "EXPLORE MORE →",             archive: true },
     ];
     CARD_DATA.forEach((d) => {
       const card = document.createElement("a");
@@ -761,7 +733,7 @@ function initSpinShutter() {
         <div class="fan-card-inner">
           ${d.archive
             ? '<div class="archive-lines" aria-hidden="true"></div>'
-            : `<img class="fan-canvas" src="${d.src}" alt="" aria-hidden="true" draggable="false" />`}
+            : `<img class="fan-canvas" src="${d.src}" loading="lazy" decoding="async" fetchpriority="low" alt="" aria-hidden="true" draggable="false" />`}
           <div class="fan-card-top">
             <span>${d.num}</span>
             <span>${d.tag}</span>
@@ -1487,13 +1459,13 @@ function initCaseStudy() {
     switchTo(PROJECT_ORDER[nextIndex]);
   };
 
-  document.querySelectorAll("[data-project-open]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const card = link.closest("[data-art]");
-      if (card?.dataset.art) open(card.dataset.art, link);
-    });
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.("[data-project-open]");
+    const id = link?.closest("[data-art]")?.dataset.art;
+    if (!id) return;
+    event.preventDefault();
+    open(id, link);
   });
 
   overlay.querySelectorAll("[data-case-close]").forEach((button) => {
@@ -1748,14 +1720,12 @@ window.addEventListener("resize", () => {
 
 initHeroCanvas();
 paintAllWorks();
-initPageLoader();
 initMenu();
 initCursor();
 initClickSpark();
 initHeroMotion();
 initMagneticElements();
 initFeaturedShowcase();
-initSpinShutter();
 initProjectTilt();
 document.querySelectorAll(".signal-grid").forEach(initSignalCards);
 initIndexDesk();
