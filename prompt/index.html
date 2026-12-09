@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="XC Design 的图像提示词库。查找、编辑与复制双语视觉模板，浏览 Agent Skills、模型和工作流。">
+  <meta name="theme-color" content="#ffffff">
+  <title>XC-Prompt 提示词库 — XC Design</title>
+  <link rel="icon" href="../favicon.ico?v=xc-1">
+  <link rel="stylesheet" href="../portfolio.css?v=fast-2">
+  <link rel="stylesheet" href="../xc-top.css?v=fast-1">
+  <link rel="stylesheet" href="library.css?v=model-families-1">
+  <script type="module" src="library.js?v=model-families-1"></script>
+</head>
+<body class="prompt-page">
+  <a class="xc-skip-link" href="#library">跳到知识库</a>
+  <header class="xc-nav prompt-nav">
+    <a class="xc-brand" href="../#top" aria-label="XC Design 首页">
+      <span class="xc-brand-mark">XC<sup>®</sup></span><span class="xc-brand-sub">DESIGN / BRUCETIEN</span>
+    </a>
+    <nav class="xc-nav-links" aria-label="主导航">
+      <a href="../#xc-work">作品 <span>WORK</span></a>
+      <a href="../#xc-ai-apps">AI 应用 <span>APPS</span></a>
+      <a href="./" aria-current="page">提示词库 <span>PROMPTS</span></a>
+      <a href="../#about">关于 <span>ABOUT</span></a>
+      <a href="../#experience">经历 <span>EXPERIENCE</span></a>
+      <a href="../#contact">联系 <span>CONTACT</span></a>
+    </nav>
+    <span class="xc-nav-status"><i aria-hidden="true"></i> AVAILABLE FOR WORK</span>
+    <a class="prompt-back" href="../#xc-work">← 作品集</a>
+  </header>
+  <main>
+    <section class="prompt-hero" aria-labelledby="prompt-title">
+      <div class="prompt-shell prompt-hero-layout">
+        <div>
+          <p class="prompt-kicker">XC DESIGN <span>/</span> VISUAL RESEARCH</p>
+          <h1 id="prompt-title">XC<span>–</span>PROMPT</h1>
+          <h2>图像创作提示词库</h2>
+          <p class="prompt-intro">从商业摄影到图像编辑，查找适合当前任务的提示词、模型与工作流。</p>
+        </div>
+        <dl class="prompt-register" id="archive-summary" hidden>
+          <div><dt>提示词 <span>PROMPTS</span></dt><dd id="summary-prompts"></dd></div>
+          <div><dt>技能 <span>SKILLS</span></dt><dd id="summary-skills"></dd></div>
+          <div><dt>模型系列 <span>FAMILIES</span></dt><dd id="summary-models"></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="prompt-shell prompt-library" id="library" aria-label="资源档案">
+      <nav class="prompt-tabs" id="library-tabs" aria-label="资源分类" hidden>
+        <button type="button" data-section="prompts" aria-pressed="true">提示词 <span>PROMPTS</span></button>
+        <button type="button" data-section="skills" aria-pressed="false">技能 <span>SKILLS</span></button>
+        <button type="button" data-section="models" aria-pressed="false">模型 <span>MODELS</span></button>
+        <button type="button" data-section="workflows" aria-pressed="false">工作流 <span>WORKFLOWS</span></button>
+        <button type="button" data-section="docs" aria-pressed="false">文档 <span>DOCS</span></button>
+      </nav>
+      <div class="prompt-filters" id="library-filters" hidden>
+        <label>搜索<input type="search" id="resource-search" placeholder="标题、关键词或模型" autocomplete="off"></label>
+        <label>任务<select id="category-filter"><option value="">全部任务</option></select></label>
+        <div class="prompt-model-control" id="model-control">
+          <span id="model-label">模型系列</span>
+          <details class="prompt-model-picker" id="model-filter">
+            <summary aria-labelledby="model-label model-selection"><span id="model-selection">全部模型</span></summary>
+            <div class="prompt-model-options" id="model-options" role="group" aria-labelledby="model-label"></div>
+          </details>
+        </div>
+        <label class="prompt-check" id="favorites-control"><input type="checkbox" id="favorites-filter"> 只看收藏</label>
+      </div>
+      <p id="result-status" class="prompt-status" role="status">正在载入资源…</p>
+      <noscript><p>启用 JavaScript 后即可使用资源筛选、编辑和复制。</p></noscript>
+      <ul id="resource-list" class="prompt-gallery" aria-label="搜索结果" hidden></ul>
+    </section>
+  </main>
+  <dialog id="resource-dialog" class="prompt-dialog" aria-labelledby="resource-title">
+    <div class="prompt-dialog-bar">
+      <button class="prompt-dialog-close" id="resource-close" type="button" autofocus>关闭 <span aria-hidden="true">×</span></button>
+    </div>
+    <article id="resource-detail" class="prompt-detail"></article>
+  </dialog>
+  <footer class="prompt-shell prompt-footer">
+    <span>XC DESIGN / 小彻</span>
+    <a href="../xc-works/work-ai-apps.html#xc-prompt">AI 应用 ↗</a>
+    <a href="../#xc-work">返回作品集 ↑</a>
+  </footer>
+</body>
+</html>

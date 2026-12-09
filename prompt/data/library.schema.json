@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["version", "sources", "prompts", "skills", "models", "workflows", "docs"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "$ref": "#/$defs/version" },
+    "sources": { "type": "object", "additionalProperties": { "$ref": "#/$defs/source" } },
+    "prompts": { "type": "array", "items": { "$ref": "#/$defs/prompt" } },
+    "skills": { "type": "array", "items": { "$ref": "#/$defs/skill" } },
+    "models": { "type": "array", "items": { "$ref": "#/$defs/model" } },
+    "workflows": { "type": "array", "items": { "$ref": "#/$defs/workflow" } },
+    "docs": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "strings": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+    "source": {
+      "type": "object", "required": ["title", "url"],
+      "properties": { "title": { "$ref": "#/$defs/text" }, "url": { "type": "string", "pattern": "^https://" } }
+    },
+    "entry": {
+      "type": "object", "required": ["id", "title", "english", "description", "category", "version", "license", "status", "tags", "sources"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "title": { "$ref": "#/$defs/text" }, "english": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" }, "category": { "$ref": "#/$defs/text" }, "version": { "$ref": "#/$defs/text" },
+        "license": { "$ref": "#/$defs/text" }, "status": { "$ref": "#/$defs/text" }, "tags": { "$ref": "#/$defs/strings" }, "sources": { "$ref": "#/$defs/strings" }
+      }
+    },
+    "translation": {
+      "type": "object", "required": ["zh", "en"],
+      "properties": { "zh": { "$ref": "#/$defs/text" }, "en": { "$ref": "#/$defs/text" } }
+    },
+    "variable": {
+      "allOf": [{ "$ref": "#/$defs/translation" }],
+      "type": "object", "required": ["id", "label"],
+      "properties": { "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }, "label": { "$ref": "#/$defs/text" } }
+    },
+    "prompt": {
+      "allOf": [{ "$ref": "#/$defs/entry" }],
+      "type": "object", "required": ["model", "references", "parameters", "variables", "text", "limits", "history"],
+      "properties": {
+        "model": { "$ref": "#/$defs/id" }, "version": { "$ref": "#/$defs/version" }, "references": { "$ref": "#/$defs/strings" },
+        "parameters": { "type": "object", "additionalProperties": { "$ref": "#/$defs/text" } },
+        "variables": { "type": "array", "items": { "$ref": "#/$defs/variable" } }, "text": { "$ref": "#/$defs/translation" },
+        "limits": { "$ref": "#/$defs/text" }, "history": { "$ref": "#/$defs/strings" },
+        "referencesEn": { "$ref": "#/$defs/strings" }, "evaluation": { "$ref": "#/$defs/strings" },
+        "author": { "$ref": "#/$defs/text" }, "reviewStatus": { "$ref": "#/$defs/text" },
+        "documentationCheckedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "output": { "$ref": "#/$defs/text" }
+      }
+    },
+    "skill": {
+      "allOf": [{ "$ref": "#/$defs/entry" }],
+      "type": "object", "required": ["compatibility", "install"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64 }, "version": { "$ref": "#/$defs/version" },
+        "compatibility": { "$ref": "#/$defs/text" }, "install": { "$ref": "#/$defs/text" }
+      }
+    },
+    "model": {
+      "allOf": [{ "$ref": "#/$defs/entry" }], "type": "object", "required": ["provider"],
+      "properties": { "provider": { "$ref": "#/$defs/text" }, "apiModelId": { "$ref": "#/$defs/id" }, "channel": { "$ref": "#/$defs/text" }, "capabilities": { "$ref": "#/$defs/strings" } }
+    },
+    "workflow": {
+      "allOf": [{ "$ref": "#/$defs/entry" }], "type": "object", "required": ["related", "steps"],
+      "properties": { "related": { "$ref": "#/$defs/strings" }, "steps": { "$ref": "#/$defs/strings" } }
+    }
+  }
+}

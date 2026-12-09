@@ -1,0 +1,3873 @@
+{
+  "version": "1.0.0",
+  "sources": {
+    "openai-images": {
+      "title": "OpenAI · Image generation",
+      "url": "https://developers.openai.com/api/docs/guides/image-generation"
+    },
+    "openai-model": {
+      "title": "OpenAI · GPT Image 1.5",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-1.5"
+    },
+    "gemini-images": {
+      "title": "Google · Image generation",
+      "url": "https://ai.google.dev/gemini-api/docs/image-generation"
+    },
+    "gemini-model": {
+      "title": "Google · Gemini 3.1 Flash Image",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image"
+    },
+    "agent-skills": {
+      "title": "Agent Skills · Specification",
+      "url": "https://agentskills.io/specification"
+    },
+    "gemini-segmentation": {
+      "title": "Google · 主体分割",
+      "url": "https://aistudio.google.com/docs/image-generation#object-segmentation"
+    },
+    "gemini-nb3": {
+      "title": "Google · Nano Banana 3",
+      "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
+    },
+    "gemini-native-alpha": {
+      "title": "Google · 原生 Alpha 透明输出",
+      "url": "https://aistudio.google.com/docs/image-generation#native-alpha-transparency"
+    },
+    "gemini-nb21": {
+      "title": "Google · Nano Banana 2.1",
+      "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1"
+    },
+    "openai-flare": {
+      "title": "OpenAI · GPT-Image-2.6 Flare",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare"
+    },
+    "gemini-nbpro": {
+      "title": "Google · Nano Banana Pro",
+      "url": "https://aistudio.google.com/docs/models/gemini-3-pro-image"
+    },
+    "ark-seed-guide": {
+      "title": "火山引擎 · Seedream 4.0–5.0 提示词指南",
+      "url": "https://docs.volcengine.com/docs/ark/seedream-4-0-5-0-prompt-guide?lang=en"
+    },
+    "ark-seed45": {
+      "title": "火山引擎 · Seedream 4.5 发布记录",
+      "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=en"
+    },
+    "ark-image-api": {
+      "title": "火山引擎 · 图像生成 API",
+      "url": "https://docs.volcengine.com/docs/ark/image-generation-api?lang=zh&redirect=1"
+    },
+    "bfl-flux2": {
+      "title": "Black Forest Labs · FLUX.2 提示词指南",
+      "url": "https://docs.bfl.ai/guides/prompting_guide_flux2"
+    },
+    "bfl-endpoints": {
+      "title": "Black Forest Labs · API 端点与字段",
+      "url": "https://github.com/black-forest-labs/skills/blob/master/skills/bfl-api/references/endpoints.md"
+    },
+    "midjourney-parameters": {
+      "title": "Midjourney · 指令参数",
+      "url": "https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List"
+    },
+    "midjourney-versions": {
+      "title": "Midjourney · 版本与能力",
+      "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
+    },
+    "openai-sunburst": {
+      "title": "OpenAI · GPT-Image-2.6 Sunburst",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst"
+    },
+    "gemini-layers": {
+      "title": "Google · 海报图层拆解",
+      "url": "https://aistudio.google.com/docs/image-generation#decompose-poster-layers"
+    },
+    "gemini-depth": {
+      "title": "Google · 单目深度与可视化",
+      "url": "https://aistudio.google.com/docs/image-generation#promptable-dense-visual-perception"
+    },
+    "gemini-normals": {
+      "title": "Google · 相机空间表面法线",
+      "url": "https://aistudio.google.com/docs/image-generation#surface-normals"
+    },
+    "ark-seed55": {
+      "title": "火山引擎 · Seedream 5.5 与透明输出",
+      "url": "https://docs.volcengine.com/docs/ark/seedream-5-5?lang=zh"
+    }
+  },
+  "prompts": [
+    {
+      "id": "XC-SEG-001",
+      "title": "万能主体透明提取",
+      "english": "Universal object extraction",
+      "category": "主体分割",
+      "description": "万能主体透明提取，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "目标主体",
+          "zh": "上衣",
+          "en": "upper garment"
+        }
+      ],
+      "text": {
+        "zh": "精确提取{{subject}}的可见部分，保留实际轮廓、内部空隙和遮挡边界。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Isolate only the visible {{subject}}, preserving its contours, internal gaps and occlusion boundaries. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEG-002",
+      "title": "上衣透明抠图",
+      "english": "Upper garment cutout",
+      "category": "主体分割",
+      "description": "上衣透明抠图，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [],
+      "text": {
+        "zh": "仅提取上衣可见区域，保留领口、袖口、下摆、纽扣及缝线；排除皮肤、头发和下装。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Extract only the visible upper garment, including neckline, cuffs, hem, buttons and seams; exclude skin, hair and lower garments. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEG-003",
+      "title": "裤子透明抠图",
+      "english": "Trousers cutout",
+      "category": "主体分割",
+      "description": "裤子透明抠图，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [],
+      "text": {
+        "zh": "提取裤子，保留腰头、裤脚、口袋和双腿之间的空隙；排除鞋、皮肤及上衣。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Extract the trousers, including waistband, hems, pockets and gaps between legs; exclude shoes, skin and top. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEG-004",
+      "title": "连衣裙透明抠图",
+      "english": "Dress cutout",
+      "category": "主体分割",
+      "description": "连衣裙透明抠图，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [],
+      "text": {
+        "zh": "提取连衣裙可见部分，保留裙摆、开衩及镂空；排除头发、皮肤、配饰。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Extract the visible dress, retaining hem, slit and cutouts; exclude hair, skin and accessories. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEG-005",
+      "title": "套装透明抠图",
+      "english": "Matching outfit cutout",
+      "category": "主体分割",
+      "description": "套装透明抠图，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [],
+      "text": {
+        "zh": "同时提取配套上衣与下装，保留两件之间的间隙及被手臂遮挡的真实边界。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Extract the matching top and bottom together, keeping the gap between pieces and actual arm occlusions. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEG-006",
+      "title": "完整人物透明抠图",
+      "english": "Full person cutout",
+      "category": "主体分割",
+      "description": "完整人物透明抠图，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [],
+      "text": {
+        "zh": "提取完整可见人物与穿戴服饰，保留头发、手指、肢体间隙和鞋子；排除外部投影及背景道具。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Extract the entire visible person and worn items, retaining hair, fingers, limb gaps and shoes; exclude cast ground shadows and background props. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEG-007",
+      "title": "头发与发丝透明抠图",
+      "english": "Hair and flyaway extraction",
+      "category": "主体分割",
+      "description": "头发与发丝透明抠图，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [],
+      "text": {
+        "zh": "仅提取头发及细碎飞散发丝，保留发流、发色和自然半透明边缘；排除面部、耳朵及服饰。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Isolate hair and fine flyaways with original flow, color and partial edge transparency; exclude face, ears and clothing. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEG-008",
+      "title": "皮肤区域透明提取",
+      "english": "Visible skin extraction",
+      "category": "主体分割",
+      "description": "皮肤区域透明提取，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [],
+      "text": {
+        "zh": "仅提取可见皮肤，保留毛孔与肤色；排除头发、眉睫、眼睛、嘴唇、指甲和衣物。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Isolate visible skin, retaining pores and skin tone; exclude hair, eyebrows, lashes, eyes, lips, nails and clothing. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEG-009",
+      "title": "蕾丝镂空透明提取",
+      "english": "Lace extraction",
+      "category": "主体分割",
+      "description": "蕾丝镂空透明提取，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [],
+      "text": {
+        "zh": "提取蕾丝纤维及花纹，保留纱线细节、孔洞和原有半透明度；去除可见的非蕾丝底层。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Isolate lace fibers and motifs with their fine strands, open holes and partial opacity; remove visible non-lace backing. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEG-010",
+      "title": "鞋靴透明抠图",
+      "english": "Footwear cutout",
+      "category": "主体分割",
+      "description": "鞋靴透明抠图，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [],
+      "text": {
+        "zh": "提取鞋靴，保留鞋带、鞋底、鞋面和鞋口；排除裤脚、脚踝及地面阴影。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Extract footwear including laces, soles, uppers and openings; exclude trouser hems, ankles and ground shadows. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEG-011",
+      "title": "包袋透明抠图",
+      "english": "Bag cutout",
+      "category": "主体分割",
+      "description": "包袋透明抠图，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [],
+      "text": {
+        "zh": "提取包身、肩带、拉链和五金，保留肩带与包身之间的空隙；排除人物和背景。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Isolate the bag, straps, zipper and hardware, preserving openings between straps and body; exclude person and background. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEG-012",
+      "title": "首饰透明抠图",
+      "english": "Jewelry cutout",
+      "category": "主体分割",
+      "description": "首饰透明抠图，按参考图及模板变量执行。",
+      "tags": [
+        "主体分割",
+        "Nano Banana 3",
+        "透明PNG",
+        "RGBA"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-segmentation",
+        "gemini-nb3",
+        "gemini-native-alpha"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "response_format.type": "image",
+        "response_format.background": "transparent",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "首饰",
+          "zh": "耳环",
+          "en": "earrings"
+        }
+      ],
+      "text": {
+        "zh": "提取{{subject}}，保留金属反光、链节、镂空和实际可见宝石；排除皮肤及头发。 保持原始画布对齐、尺寸、颜色、纹理和光影，不重绘、不补全遮挡区域。输出真实透明 RGBA PNG。",
+        "en": "Isolate the {{subject}}, retaining metallic reflections, links, open spaces and visible gems; exclude skin and hair. Keep original canvas alignment, scale, color, texture and lighting. Do not reconstruct occluded regions or redraw the subject. Return an actual transparent RGBA PNG."
+      },
+      "limits": "需平台开放透明输出。用图像软件检查 Alpha；不可将生成结果视为原图的像素级无损分割。半透明材质的前景颜色可能需要人工校正。",
+      "evaluation": [
+        "真实Alpha通道",
+        "轮廓与遮挡",
+        "画布对齐",
+        "原始细节"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-001",
+      "title": "服装去褶皱",
+      "english": "Garment wrinkle cleanup",
+      "category": "商业精修",
+      "description": "服装去褶皱，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "region",
+          "label": "区域",
+          "zh": "腹部面料",
+          "en": "front torso fabric"
+        }
+      ],
+      "text": {
+        "zh": "仅修整{{region}}中的杂乱细褶和压痕，保留支撑版型的结构褶皱、车缝线及织物颗粒。沿原有光照恢复平顺的明暗过渡，不改变服装尺寸、颜色与人物。",
+        "en": "Retouch only distracting small creases in {{region}}. Preserve structural folds, seams and textile grain. Restore smooth tonal transitions under the existing light; retain garment size, color and person."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-002",
+      "title": "面料滑体优化",
+      "english": "Smooth fabric finish",
+      "category": "商业精修",
+      "description": "面料滑体优化，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "region",
+          "label": "区域",
+          "zh": "上衣前片",
+          "en": "front panel"
+        }
+      ],
+      "text": {
+        "zh": "降低{{region}}粗糙且不均匀的颗粒感，形成细腻连续的织物质感；保留真实纤维、纹理方向、自然光泽和原版型，避免磨成塑料表面。",
+        "en": "Refine uneven coarse grain on {{region}} into a smooth, continuous textile finish. Preserve fine fibers, weave direction, natural sheen and cut, without a plastic surface."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-003",
+      "title": "车缝线修复",
+      "english": "Seam repair",
+      "category": "商业精修",
+      "description": "车缝线修复，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "region",
+          "label": "位置",
+          "zh": "领口车缝线",
+          "en": "neckline stitching"
+        }
+      ],
+      "text": {
+        "zh": "修复{{region}}断裂和错位的针脚，沿现有缝线连接，统一针距、线宽与线色；保持缝线走向和裁片轮廓，周围面料不变。",
+        "en": "Repair broken or misaligned stitches at {{region}}, following the existing seam path with consistent stitch spacing, thickness and thread color. Preserve panel shape and surrounding fabric."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-004",
+      "title": "服装标准色匹配",
+      "english": "Garment color matching",
+      "category": "商业精修",
+      "description": "服装标准色匹配，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "Nano Banana 2.1"
+      ],
+      "model": "gemini-nano-banana-2.1",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb21"
+      ],
+      "references": [
+        "待编辑原图",
+        "参考图"
+      ],
+      "referencesEn": [
+        "source image",
+        "reference image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-2.1",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "目标",
+          "zh": "上衣",
+          "en": "top"
+        }
+      ],
+      "text": {
+        "zh": "图1为原图，图2为唯一标准色。仅调整图1的{{subject}}基础色与色相饱和度，使中间调接近图2；保留图1的褶皱明暗、纹理及光泽，肤色、背景、配饰不变。",
+        "en": "Image 1 is the source; image 2 is the sole color target. Recolor only the {{subject}} in image 1, matching the reference midtone hue and saturation while retaining existing fold shading, texture and sheen. Keep skin, background and accessories unchanged."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-005",
+      "title": "条纹宽度调整",
+      "english": "Stripe width adjustment",
+      "category": "商业精修",
+      "description": "条纹宽度调整，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "scale",
+          "label": "宽度倍率",
+          "zh": "0.7",
+          "en": "0.7"
+        }
+      ],
+      "text": {
+        "zh": "将目标条纹宽度调整到原来的{{scale}}倍，保持配色与方向。按曲面和褶皱重新分布条纹，边缘清楚、周期自然，衣物轮廓及光影保持原状。",
+        "en": "Adjust the target stripe width to {{scale}} times the original. Preserve palette and orientation. Reflow stripe spacing along the garment curvature and folds, with crisp boundaries and coherent repetition; retain silhouette and lighting."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-006",
+      "title": "蕾丝纹样替换",
+      "english": "Lace pattern replacement",
+      "category": "商业精修",
+      "description": "蕾丝纹样替换，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图",
+        "参考图"
+      ],
+      "referencesEn": [
+        "source image",
+        "reference image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [],
+      "text": {
+        "zh": "图1为底图，图2仅提供蕾丝花纹。替换图1蕾丝内部的花纹与镂空结构，保持图1原始颜色、长度、宽度、外轮廓及透明质感，其他区域不变。",
+        "en": "Image 1 is the base, image 2 supplies lace motifs only. Replace the motif and openwork inside image 1’s lace. Retain its original color, length, width, outer edge and translucency; leave other regions intact."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-007",
+      "title": "稀疏发丝修复",
+      "english": "Hair edge restoration",
+      "category": "商业精修",
+      "description": "稀疏发丝修复，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "region",
+          "label": "区域",
+          "zh": "头顶边缘",
+          "en": "crown edge"
+        }
+      ],
+      "text": {
+        "zh": "仅沿{{region}}原始发流恢复少量缺失细碎发丝，使发量和边缘过渡自然；不改变发型、发色、五官、头部轮廓及背景。",
+        "en": "Restore a small number of fine missing strands at {{region}}, following the original hair flow. Preserve hairstyle, color, facial features, head outline and background."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-008",
+      "title": "人物肤色统一",
+      "english": "Skin tone harmonization",
+      "category": "商业精修",
+      "description": "人物肤色统一，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "GPT-Image-2.6 Flare"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "openai-images",
+        "openai-flare"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "model": "gpt-image-2.6-flare",
+        "端点": "POST /v1/images/edits"
+      },
+      "variables": [
+        {
+          "id": "region",
+          "label": "区域",
+          "zh": "面部与颈部",
+          "en": "face and neck"
+        }
+      ],
+      "text": {
+        "zh": "仅统一{{region}}的不均匀色块及局部偏色，保留皮肤毛孔、细纹、自然明暗和五官结构。不得整体磨皮或改变肤色身份特征。",
+        "en": "Correct patchy color and local casts on {{region}} only. Retain pores, fine lines, natural light and facial structure. Avoid global smoothing or changing the person’s underlying complexion."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-009",
+      "title": "局部去油光",
+      "english": "Specular highlight control",
+      "category": "商业精修",
+      "description": "局部去油光，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "GPT-Image-2.6 Flare"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "openai-images",
+        "openai-flare"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "model": "gpt-image-2.6-flare",
+        "端点": "POST /v1/images/edits"
+      },
+      "variables": [
+        {
+          "id": "region",
+          "label": "区域",
+          "zh": "额头与鼻翼",
+          "en": "forehead and nose"
+        }
+      ],
+      "text": {
+        "zh": "降低{{region}}过强油亮高光，恢复自然漫反射与局部皮肤纹理；保留合理高光、妆容、肤色和原有光源方向。",
+        "en": "Reduce excessive oily specular highlights on {{region}}. Recover natural diffuse reflection and local skin texture while retaining plausible highlights, makeup, skin color and light direction."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-010",
+      "title": "标注区域瑕疵修复",
+      "english": "Markup-guided blemish repair",
+      "category": "商业精修",
+      "description": "标注区域瑕疵修复，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "GPT-Image-2.6 Flare"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "openai-images",
+        "openai-flare"
+      ],
+      "references": [
+        "待编辑原图",
+        "与原图同尺寸的透明标注层"
+      ],
+      "referencesEn": [
+        "source image",
+        "aligned transparent annotation layer"
+      ],
+      "parameters": {
+        "quality": "medium",
+        "markup": "图 2 · 以独立透明 PNG 文件传入",
+        "model": "gpt-image-2.6-flare",
+        "端点": "POST /v1/images/edits"
+      },
+      "variables": [
+        {
+          "id": "defect",
+          "label": "瑕疵",
+          "zh": "布料污渍",
+          "en": "fabric stain"
+        }
+      ],
+      "text": {
+        "zh": "图1为原图，图2为独立透明标注层。仅移除标记区域内的{{defect}}，按相邻真实材质补齐纹理，保持边缘、版型及光影；最终图不显示标记。",
+        "en": "Image 1 is the original and image 2 is a separate transparent annotation layer. Remove only the {{defect}} inside the marked region, restoring adjacent material texture; preserve edges, shape and lighting. Omit the markup in the final image."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。标注层应为同尺寸透明 PNG；Image API 的 markup 独立传入，不是把圈线画到原图。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-011",
+      "title": "画布局部扩展",
+      "english": "Canvas outpainting",
+      "category": "商业精修",
+      "description": "画布局部扩展，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "region",
+          "label": "扩展方向",
+          "zh": "上方留白",
+          "en": "empty area above"
+        }
+      ],
+      "text": {
+        "zh": "仅补全已扩展画布中的{{region}}，根据相邻原图连续延伸背景、结构与光影。保留原有像素区域的构图、主体尺度及位置，不重新裁切。",
+        "en": "Fill only {{region}} in the already expanded canvas, extending adjacent background, structure and lighting naturally. Keep the original image region, composition, subject scale and position; do not recrop."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-RET-012",
+      "title": "白底净化",
+      "english": "White background cleanup",
+      "category": "商业精修",
+      "description": "白底净化，按参考图及模板变量执行。",
+      "tags": [
+        "商业精修",
+        "Nano Banana 2.1"
+      ],
+      "model": "gemini-nano-banana-2.1",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb21"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-2.1",
+        "response_format.type": "image"
+      },
+      "variables": [],
+      "text": {
+        "zh": "仅清理背景中的灰斑、杂色和脏点，使背景成为均匀纯白。保留商品边缘、材质、白色细节和原本合理接触阴影，不整体提亮主体。",
+        "en": "Clean gray patches, discoloration and dirt from the background only, making it uniform white. Preserve product edges, materials, white details and plausible original contact shadows; do not brighten the entire subject."
+      },
+      "limits": "生成式修改不保证区域外像素不变；商业交付建议将结果与原图局部合成。",
+      "evaluation": [
+        "局部修复准确性",
+        "材质与轮廓保留",
+        "非目标区域一致性"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-FAS-001",
+      "title": "精准服装上身",
+      "english": "Precise garment try-on",
+      "category": "服装创作",
+      "description": "精准服装上身，按参考图及模板变量执行。",
+      "tags": [
+        "服装创作",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图",
+        "产品或服装参考"
+      ],
+      "referencesEn": [
+        "source image",
+        "product or garment reference"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "换装部位",
+          "zh": "上衣",
+          "en": "top"
+        }
+      ],
+      "text": {
+        "zh": "图1为目标模特，图2为服装唯一参考。仅将{{subject}}替换为图2产品，严格保留版型、领口、袖长、下摆、印花及面料。按图1身形、姿势和光影自然垂坠，保持人物身份、背景及机位。",
+        "en": "Image 1 is the target model; image 2 is the sole garment reference. Replace only the {{subject}} with the referenced garment, retaining cut, neckline, sleeve length, hem, print and fabric. Fit it naturally to image 1’s body, pose and light; preserve identity, scene and camera."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "产品版型",
+        "印花颜色与尺度",
+        "人物一致性",
+        "真实遮挡与垂坠"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-FAS-002",
+      "title": "多角度服装上身",
+      "english": "Multi-view garment try-on",
+      "category": "服装创作",
+      "description": "多角度服装上身，按参考图及模板变量执行。",
+      "tags": [
+        "服装创作",
+        "Nano Banana Pro"
+      ],
+      "model": "gemini-3-pro-image",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nbpro"
+      ],
+      "references": [
+        "待编辑原图",
+        "产品或服装参考",
+        "额外参考图"
+      ],
+      "referencesEn": [
+        "source image",
+        "product or garment reference",
+        "additional reference"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-3-pro-image",
+        "response_format.type": "image"
+      },
+      "variables": [],
+      "text": {
+        "zh": "图1为目标人物，图2为产品正面，图3为产品背面或细节。根据图1可见角度调用相应产品细节，不把背部设计搬到前面。保持版型、五金、缝线和纹样；人物脸、姿势、环境不变。",
+        "en": "Image 1 is the target person, image 2 the garment front and image 3 its back or details. Use only details appropriate to the visible view; do not transfer back features to the front. Preserve cut, hardware, seams and pattern; keep face, pose and environment."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "产品版型",
+        "印花颜色与尺度",
+        "人物一致性",
+        "真实遮挡与垂坠"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-FAS-003",
+      "title": "平铺服装上身",
+      "english": "Flat-lay to worn garment",
+      "category": "服装创作",
+      "description": "平铺服装上身，按参考图及模板变量执行。",
+      "tags": [
+        "服装创作",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图",
+        "产品或服装参考"
+      ],
+      "referencesEn": [
+        "source image",
+        "product or garment reference"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [],
+      "text": {
+        "zh": "图1为目标模特，图2为平铺服装。将平铺版型合理转化为穿着状态，建立肩部、腋下、腰部真实受力与自然布褶。保留产品原有细节、颜色与长度，禁止添加装饰。",
+        "en": "Image 1 is the model, image 2 the flat-laid garment. Convert the flat cut into a plausible worn fit, with realistic tension at shoulders, underarms and waist. Keep original details, color and length; add no decoration."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "产品版型",
+        "印花颜色与尺度",
+        "人物一致性",
+        "真实遮挡与垂坠"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-FAS-004",
+      "title": "印花自然迁移",
+      "english": "Print transfer",
+      "category": "服装创作",
+      "description": "印花自然迁移，按参考图及模板变量执行。",
+      "tags": [
+        "服装创作",
+        "Nano Banana 2.1"
+      ],
+      "model": "gemini-nano-banana-2.1",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb21"
+      ],
+      "references": [
+        "待编辑原图",
+        "参考图"
+      ],
+      "referencesEn": [
+        "source image",
+        "reference image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-2.1",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "迁移范围",
+          "zh": "上衣",
+          "en": "top"
+        }
+      ],
+      "text": {
+        "zh": "图1为目标服装，图2为印花及配色唯一来源。只替换图1的{{subject}}表面图案和底色，保持图2图案大小、重复周期、配色及形态，顺应图1曲面、透视和褶皱；不改变图1版型。",
+        "en": "Image 1 is the target garment; image 2 is the sole print and palette source. Transfer only the pattern and base color to the {{subject}} in image 1. Preserve motif scale, repeat, palette and shape while following target curvature, perspective and folds; retain its cut."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "产品版型",
+        "印花颜色与尺度",
+        "人物一致性",
+        "真实遮挡与垂坠"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-FAS-005",
+      "title": "面料纹理替换",
+      "english": "Fabric texture transfer",
+      "category": "服装创作",
+      "description": "面料纹理替换，按参考图及模板变量执行。",
+      "tags": [
+        "服装创作",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图",
+        "参考图"
+      ],
+      "referencesEn": [
+        "source image",
+        "reference image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [],
+      "text": {
+        "zh": "图1提供版型和照明，图2仅提供面料纹理。替换图1指定衣物的织物表面，纹理尺寸符合真实纤维比例，随褶皱连续变化。保留图1原色、裁片、缝线、轮廓和姿势。",
+        "en": "Image 1 supplies the cut and lighting; image 2 supplies textile texture only. Replace the fabric surface of the target garment with physically plausible fiber scale and continuous fold-following texture. Retain image 1 color, panels, seams, outline and pose."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "产品版型",
+        "印花颜色与尺度",
+        "人物一致性",
+        "真实遮挡与垂坠"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-FAS-006",
+      "title": "服装搭配替换",
+      "english": "Outfit styling change",
+      "category": "服装创作",
+      "description": "服装搭配替换，按参考图及模板变量执行。",
+      "tags": [
+        "服装创作",
+        "Seedream 4.5"
+      ],
+      "model": "doubao-seedream-4-5-251128",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "ark-seed-guide",
+        "ark-seed45",
+        "ark-image-api"
+      ],
+      "references": [
+        "待编辑原图",
+        "产品或服装参考"
+      ],
+      "referencesEn": [
+        "source image",
+        "product or garment reference"
+      ],
+      "parameters": {
+        "端点": "POST /api/v3/images/generations",
+        "model": "doubao-seedream-4-5-251128",
+        "image": "按参考图顺序传入数组"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "搭配物",
+          "zh": "下装",
+          "en": "bottoms"
+        }
+      ],
+      "text": {
+        "zh": "将图1人物的{{subject}}换为图2单品，保留其他搭配、原服装细节、姿势和背景。合理处理衣物叠穿、遮挡和接触阴影，使搭配自然。",
+        "en": "Replace the {{subject}} worn by the person in image 1 with the item in image 2. Keep other styling, garment details, pose and background. Resolve layering, occlusions and contact shadows naturally."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "产品版型",
+        "印花颜色与尺度",
+        "人物一致性",
+        "真实遮挡与垂坠"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-FAS-007",
+      "title": "袖长局部调整",
+      "english": "Sleeve length edit",
+      "category": "服装创作",
+      "description": "袖长局部调整，按参考图及模板变量执行。",
+      "tags": [
+        "服装创作",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "length",
+          "label": "目标袖长",
+          "zh": "及肘",
+          "en": "elbow length"
+        }
+      ],
+      "text": {
+        "zh": "仅将袖长调整为{{length}}，沿原袖型自然延伸或收短，重新衔接袖口车缝线及面料纹理。保持领口、衣身、配色和人物姿势不变。",
+        "en": "Change only sleeve length to {{length}}. Extend or shorten along the existing sleeve cut, reconnecting cuff stitching and fabric texture naturally. Keep neckline, bodice, palette and pose unchanged."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "产品版型",
+        "印花颜色与尺度",
+        "人物一致性",
+        "真实遮挡与垂坠"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-FAS-008",
+      "title": "多参考时尚大片",
+      "english": "Multi-reference fashion editorial",
+      "category": "服装创作",
+      "description": "多参考时尚大片，按参考图及模板变量执行。",
+      "tags": [
+        "服装创作",
+        "FLUX.2 [max]"
+      ],
+      "model": "flux-2-max",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "bfl-flux2",
+        "bfl-endpoints"
+      ],
+      "references": [
+        "待编辑原图",
+        "产品或服装参考",
+        "环境与光线参考"
+      ],
+      "referencesEn": [
+        "source image",
+        "product or garment reference",
+        "environment and light reference"
+      ],
+      "parameters": {
+        "端点": "POST /v1/flux-2-max",
+        "input_image": "图 1",
+        "input_image_2": "图 2",
+        "input_image_3": "图 3"
+      },
+      "variables": [
+        {
+          "id": "style",
+          "label": "摄影调性",
+          "zh": "现代极简",
+          "en": "modern minimalist"
+        }
+      ],
+      "text": {
+        "zh": "图1人物身形与身份，图2服装设计，图3环境与光线。人物以自然舒展姿势展示准确服装细节，{{style}}时尚摄影，真实织物垂坠与接触阴影，视角及光线参考图3。",
+        "en": "A fashion editorial featuring the person from image 1 in the garment from image 2, with a relaxed natural pose. {{style}} photography, accurate garment construction, realistic fabric drape and contact shadows. Use image 3 for environment, camera perspective and light."
+      },
+      "limits": "使用 FLUX.2 对应端点；以正向描述为主，不设置 negative_prompt。参考图字段按服务商接口核验。",
+      "evaluation": [
+        "产品版型",
+        "印花颜色与尺度",
+        "人物一致性",
+        "真实遮挡与垂坠"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-PHO-001",
+      "title": "INS 场景精准复刻",
+      "english": "Instagram scene recreation",
+      "category": "摄影与场景",
+      "description": "INS 场景精准复刻，按参考图及模板变量执行。",
+      "tags": [
+        "摄影与场景",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图",
+        "场景参考"
+      ],
+      "referencesEn": [
+        "source image",
+        "scene reference"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "style",
+          "label": "成像风格",
+          "zh": "手机随手拍",
+          "en": "candid smartphone photograph"
+        }
+      ],
+      "text": {
+        "zh": "图1为人物和服装来源，图2仅为场景与拍摄参考。把图1主体自然置入图2环境，复刻机位高度、焦距感、景别、透视、光线方向与色调。保持图1人物、服装版型、颜色和细节，呈现{{style}}。",
+        "en": "Image 1 provides the person and outfit; image 2 provides scene and photography only. Place the subject from image 1 into the setting of image 2, matching camera height, apparent focal length, framing, perspective, lighting direction and tone. Preserve person and garment details, rendered as a {{style}}."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "机位与构图",
+        "光影合理性",
+        "真实摄影质感"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-PHO-002",
+      "title": "INS 生活化随拍",
+      "english": "Casual Instagram portrait",
+      "category": "摄影与场景",
+      "description": "INS 生活化随拍，按参考图及模板变量执行。",
+      "tags": [
+        "摄影与场景",
+        "Nano Banana 2.1"
+      ],
+      "model": "gemini-nano-banana-2.1",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb21"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-2.1",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "place",
+          "label": "场景",
+          "zh": "简洁咖啡馆窗边",
+          "en": "a simple café window"
+        }
+      ],
+      "text": {
+        "zh": "将参考人物与服装置于{{place}}，采用自然抓拍视角、轻微不对称构图、生活化姿态和柔和环境光，保留真实皮肤及面料细节。以手机摄影的透视与景深呈现，不做夸张广告布光。",
+        "en": "Photograph the reference person in the same outfit at {{place}}, with candid framing, slight asymmetry, relaxed posture and soft ambient light. Keep realistic skin and textile details, using smartphone-like perspective and depth of field rather than theatrical studio lighting."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "机位与构图",
+        "光影合理性",
+        "真实摄影质感"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-PHO-003",
+      "title": "35mm 城市街拍",
+      "english": "35mm urban street photography",
+      "category": "摄影与场景",
+      "description": "35mm 城市街拍，根据模板变量生成图像。",
+      "tags": [
+        "摄影与场景",
+        "FLUX.2 [pro]"
+      ],
+      "model": "flux-2-pro",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "bfl-flux2",
+        "bfl-endpoints"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "端点": "POST /v1/flux-2-pro"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "人物",
+          "zh": "轻熟女性穿极简通勤装",
+          "en": "a woman in understated workwear"
+        }
+      ],
+      "text": {
+        "zh": "{{subject}}自然走在安静的城市街道，街头时尚纪实，35mm等效焦距、眼平机位、阴天漫射光、中等景深、真实皮肤和织物纹理，背景建筑干净且层次分明。",
+        "en": "{{subject}} walking naturally along a quiet urban street. Documentary fashion photography, 35mm-equivalent lens, eye-level camera, soft overcast light, moderate depth of field, realistic skin and textile texture, clean architectural layers."
+      },
+      "limits": "使用 FLUX.2 对应端点；以正向描述为主，不设置 negative_prompt。参考图字段按服务商接口核验。",
+      "evaluation": [
+        "机位与构图",
+        "光影合理性",
+        "真实摄影质感"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-PHO-004",
+      "title": "胶片人像摄影",
+      "english": "Analog film portrait",
+      "category": "摄影与场景",
+      "description": "胶片人像摄影，根据模板变量生成图像。",
+      "tags": [
+        "摄影与场景",
+        "FLUX.2 [pro]"
+      ],
+      "model": "flux-2-pro",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "bfl-flux2",
+        "bfl-endpoints"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "端点": "POST /v1/flux-2-pro"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "人物",
+          "zh": "穿针织衫的成年女性",
+          "en": "an adult woman in knitwear"
+        }
+      ],
+      "text": {
+        "zh": "{{subject}}站在自然窗光旁，轻松望向画外。模拟35mm彩色负片的柔和高光、细微颗粒、自然肤色及适度反差，背景保留生活化细节。",
+        "en": "{{subject}} standing beside a naturally lit window, looking just off camera. Analog 35mm color-negative aesthetic with soft highlight roll-off, fine organic grain, natural complexion and moderate contrast; subtle everyday background details."
+      },
+      "limits": "使用 FLUX.2 对应端点；以正向描述为主，不设置 negative_prompt。参考图字段按服务商接口核验。",
+      "evaluation": [
+        "机位与构图",
+        "光影合理性",
+        "真实摄影质感"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-PHO-005",
+      "title": "暗室直闪摄影",
+      "english": "Direct-flash night portrait",
+      "category": "摄影与场景",
+      "description": "暗室直闪摄影，根据模板变量生成图像。",
+      "tags": [
+        "摄影与场景",
+        "Midjourney V8.1"
+      ],
+      "model": "midjourney-v8.1",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "midjourney-parameters",
+        "midjourney-versions"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "使用入口": "Midjourney Imagine",
+        "提示词后缀": "--ar 3:4 --raw --v 8.1"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "人物",
+          "zh": "穿黑色夹克的成年女性",
+          "en": "adult woman in a black jacket"
+        }
+      ],
+      "text": {
+        "zh": "{{subject}}，夜间室内抓拍，近轴直闪，清晰闪光阴影，真实皮肤质感，轻微数码颗粒，随性构图 --ar 3:4 --raw --v 8.1",
+        "en": "{{subject}}, candid indoor night portrait, on-axis direct flash, crisp flash shadow, natural skin texture, slight digicam noise, spontaneous framing --ar 3:4 --raw --v 8.1"
+      },
+      "limits": "此模板明确使用 V8.1 文生图模式，参数放在末尾；不是像素级编辑。",
+      "evaluation": [
+        "机位与构图",
+        "光影合理性",
+        "真实摄影质感"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-PHO-006",
+      "title": "极简建筑时装摄影",
+      "english": "Minimal architectural fashion",
+      "category": "摄影与场景",
+      "description": "极简建筑时装摄影，根据模板变量生成图像。",
+      "tags": [
+        "摄影与场景",
+        "Midjourney V8.1"
+      ],
+      "model": "midjourney-v8.1",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "midjourney-parameters",
+        "midjourney-versions"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "使用入口": "Midjourney Imagine",
+        "提示词后缀": "--ar 2:3 --raw --v 8.1"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "造型",
+          "zh": "灰色西装造型",
+          "en": "a gray tailored suit look"
+        }
+      ],
+      "text": {
+        "zh": "{{subject}}，极简混凝土建筑，几何线条，侧面柔光，长焦压缩感，克制的时尚杂志构图 --ar 2:3 --raw --v 8.1",
+        "en": "{{subject}}, minimalist concrete architecture, geometric lines, soft sidelight, compressed telephoto perspective, restrained fashion editorial composition --ar 2:3 --raw --v 8.1"
+      },
+      "limits": "此模板明确使用 V8.1 文生图模式，参数放在末尾；不是像素级编辑。",
+      "evaluation": [
+        "机位与构图",
+        "光影合理性",
+        "真实摄影质感"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-PHO-007",
+      "title": "场景背景更换",
+      "english": "Reference background replacement",
+      "category": "摄影与场景",
+      "description": "场景背景更换，按参考图及模板变量执行。",
+      "tags": [
+        "摄影与场景",
+        "Seedream 4.5"
+      ],
+      "model": "doubao-seedream-4-5-251128",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "ark-seed-guide",
+        "ark-seed45",
+        "ark-image-api"
+      ],
+      "references": [
+        "待编辑原图",
+        "场景参考"
+      ],
+      "referencesEn": [
+        "source image",
+        "scene reference"
+      ],
+      "parameters": {
+        "端点": "POST /api/v3/images/generations",
+        "model": "doubao-seedream-4-5-251128",
+        "image": "按参考图顺序传入数组"
+      },
+      "variables": [],
+      "text": {
+        "zh": "将图1人物及服装放入图2场景，保持原姿态、人物和产品，按图2空间关系调整接触阴影、环境反光和色温。不得复制图2的人物或服装。",
+        "en": "Place the person and outfit from image 1 into the scene of image 2. Preserve pose, identity and product; adapt contact shadows, ambient reflections and color temperature to the target space. Do not copy image 2’s person or clothing."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "机位与构图",
+        "光影合理性",
+        "真实摄影质感"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-PHO-008",
+      "title": "参考图动作与机位复刻",
+      "english": "Pose and camera recreation",
+      "category": "摄影与场景",
+      "description": "参考图动作与机位复刻，按参考图及模板变量执行。",
+      "tags": [
+        "摄影与场景",
+        "Nano Banana Pro"
+      ],
+      "model": "gemini-3-pro-image",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nbpro"
+      ],
+      "references": [
+        "待编辑原图",
+        "参考图"
+      ],
+      "referencesEn": [
+        "source image",
+        "reference image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-3-pro-image",
+        "response_format.type": "image"
+      },
+      "variables": [],
+      "text": {
+        "zh": "图1提供人物身份及服装，图2只提供姿势、机位、景别和视线。保持图1产品细节不变，按图2调整重心、手位、腿位和镜头透视，呈现自然人体比例。",
+        "en": "Image 1 supplies identity and clothing; image 2 supplies pose, camera, framing and gaze only. Preserve product details from image 1 while reproducing weight shift, hand and leg positions and camera perspective from image 2, with natural anatomy."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "机位与构图",
+        "光影合理性",
+        "真实摄影质感"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SEED-PRO-001",
+      "title": "商品主图·白底棚拍",
+      "english": "White studio packshot",
+      "category": "产品摄影",
+      "description": "商品主图·白底棚拍，按参考图及模板变量执行。",
+      "tags": [
+        "产品摄影",
+        "GPT-Image-2.6 Flare"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "openai-images",
+        "openai-flare"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "model": "gpt-image-2.6-flare",
+        "端点": "POST /v1/images/edits"
+      },
+      "variables": [
+        {
+          "id": "light",
+          "label": "灯光",
+          "zh": "左前大型柔光箱",
+          "en": "large front-left softbox"
+        }
+      ],
+      "text": {
+        "zh": "基于参考产品制作白底商品摄影。保持产品形状、尺寸关系、包装文字、标识及颜色，采用{{light}}，自然接触阴影，正面清晰展示。禁止添加未提供的配件。",
+        "en": "Create a white-background catalog photograph of the reference product. Preserve shape, proportions, packaging text, branding and colors. Use a {{light}}, a natural contact shadow and clear frontal presentation. Add no unprovided accessories."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-PRO-002",
+      "title": "护肤品商业静物",
+      "english": "Skincare still life",
+      "category": "产品摄影",
+      "description": "护肤品商业静物，按参考图及模板变量执行。",
+      "tags": [
+        "产品摄影",
+        "GPT-Image-2.6 Sunburst"
+      ],
+      "model": "gpt-image-2.6-sunburst",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "openai-images",
+        "openai-sunburst"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "model": "gpt-image-2.6-sunburst",
+        "端点": "POST /v1/images/edits"
+      },
+      "variables": [
+        {
+          "id": "surface",
+          "label": "承托材质",
+          "zh": "磨砂石材",
+          "en": "matte stone"
+        }
+      ],
+      "text": {
+        "zh": "以参考护肤品为唯一产品，置于{{surface}}台面，柔和侧逆光勾勒瓶体，精确保留瓶盖、瓶身、标签及液体颜色。构图留有适度负空间。",
+        "en": "Use the reference skincare product as the sole product, on a {{surface}} surface. Soft back-side light defines the bottle; retain cap, body, label and liquid color. Leave balanced negative space."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-PRO-003",
+      "title": "金属产品质感摄影",
+      "english": "Metal product photography",
+      "category": "产品摄影",
+      "description": "金属产品质感摄影，根据模板变量生成图像。",
+      "tags": [
+        "产品摄影",
+        "FLUX.2 [pro]"
+      ],
+      "model": "flux-2-pro",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "bfl-flux2",
+        "bfl-endpoints"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "端点": "POST /v1/flux-2-pro"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "产品",
+          "zh": "拉丝银色腕表",
+          "en": "brushed silver wristwatch"
+        }
+      ],
+      "text": {
+        "zh": "{{subject}}，精密商业静物摄影，窄条柔光箱形成连续反射，深灰背景、85mm微距风格、中等景深，金属拉丝方向细致，真实高光与边缘。",
+        "en": "{{subject}}, precision commercial still life, narrow strip softbox reflections, deep gray backdrop, 85mm macro-like view, moderate depth of field, fine directional brushed metal grain and realistic highlight edges."
+      },
+      "limits": "使用 FLUX.2 对应端点；以正向描述为主，不设置 negative_prompt。参考图字段按服务商接口核验。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-PRO-004",
+      "title": "产品生活场景图",
+      "english": "Product lifestyle scene",
+      "category": "产品摄影",
+      "description": "产品生活场景图，按参考图及模板变量执行。",
+      "tags": [
+        "产品摄影",
+        "Seedream 4.5"
+      ],
+      "model": "doubao-seedream-4-5-251128",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "ark-seed-guide",
+        "ark-seed45",
+        "ark-image-api"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /api/v3/images/generations",
+        "model": "doubao-seedream-4-5-251128",
+        "image": "图 1"
+      },
+      "variables": [
+        {
+          "id": "place",
+          "label": "场景",
+          "zh": "明亮现代客厅",
+          "en": "bright modern living room"
+        }
+      ],
+      "text": {
+        "zh": "将参考产品自然放置于{{place}}，保持真实结构、颜色和比例，依据常见家具建立合理尺度、接触阴影及透视。产品为主体，背景简洁且不遮挡。",
+        "en": "Place the reference product naturally in a {{place}}, retaining actual construction, color and proportions. Establish plausible scale against furniture, contact shadows and perspective. Keep the product prominent and unobstructed."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-DES-001",
+      "title": "品牌海报·主视觉构图",
+      "english": "Brand key visual poster",
+      "category": "视觉设计",
+      "description": "品牌海报·主视觉构图，根据模板变量生成图像。",
+      "tags": [
+        "视觉设计",
+        "GPT-Image-2.6 Sunburst"
+      ],
+      "model": "gpt-image-2.6-sunburst",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "openai-images",
+        "openai-sunburst"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "model": "gpt-image-2.6-sunburst",
+        "端点": "POST /v1/images/generations"
+      },
+      "variables": [
+        {
+          "id": "headline",
+          "label": "标题",
+          "zh": "FORM IN MOTION",
+          "en": "FORM IN MOTION"
+        },
+        {
+          "id": "subject",
+          "label": "主体",
+          "zh": "抽象金属雕塑",
+          "en": "abstract metal sculpture"
+        }
+      ],
+      "text": {
+        "zh": "设计一张现代品牌海报，以{{subject}}为主视觉，左上放置唯一标题“{{headline}}”，运用大胆留白、对齐网格和明确视觉层级。所有文字准确拼写，不增加无关文案。",
+        "en": "Design a modern brand poster centered on {{subject}}. Place the exact headline “{{headline}}” at upper left. Use bold negative space, an aligned grid and clear hierarchy. Spell text accurately and add no unrelated copy."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-DES-002",
+      "title": "电商卖点信息图",
+      "english": "E-commerce feature graphic",
+      "category": "视觉设计",
+      "description": "电商卖点信息图，按参考图及模板变量执行。",
+      "tags": [
+        "视觉设计",
+        "GPT-Image-2.6 Flare"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "openai-images",
+        "openai-flare"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "model": "gpt-image-2.6-flare",
+        "端点": "POST /v1/images/edits"
+      },
+      "variables": [
+        {
+          "id": "headline",
+          "label": "已确认卖点",
+          "zh": "EASY TO CARRY",
+          "en": "EASY TO CARRY"
+        }
+      ],
+      "text": {
+        "zh": "使用原产品作为视觉主体，仅排版已确认的卖点“{{headline}}”，留白清晰，设置一处局部特写突出真实结构。不得添加未经提供的规格、认证或性能承诺。",
+        "en": "Make the reference product the focal point and typeset only the verified claim “{{headline}}”. Use clear negative space and one close-up showing actual construction. Do not invent specifications, certifications or performance claims."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-DES-003",
+      "title": "双色 Swiss 海报",
+      "english": "Two-color Swiss poster",
+      "category": "视觉设计",
+      "description": "双色 Swiss 海报，根据模板变量生成图像。",
+      "tags": [
+        "视觉设计",
+        "FLUX.2 [pro]"
+      ],
+      "model": "flux-2-pro",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "bfl-flux2",
+        "bfl-endpoints"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "端点": "POST /v1/flux-2-pro"
+      },
+      "variables": [
+        {
+          "id": "headline",
+          "label": "标题",
+          "zh": "OPEN STUDIO",
+          "en": "OPEN STUDIO"
+        },
+        {
+          "id": "color",
+          "label": "强调色",
+          "zh": "#2869E8",
+          "en": "#2869E8"
+        }
+      ],
+      "text": {
+        "zh": "瑞士现代主义平面海报，标题“{{headline}}”，黑色几何无衬线字体，白底与{{color}}几何图形，非对称网格，严格文字层级，印刷级平面感。",
+        "en": "Swiss modernist poster with exact headline “{{headline}}”, black geometric sans-serif typography, white ground and {{color}} geometric accents, asymmetric grid, strict hierarchy and crisp print-like finish."
+      },
+      "limits": "使用 FLUX.2 对应端点；以正向描述为主，不设置 negative_prompt。参考图字段按服务商接口核验。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-DES-004",
+      "title": "抽象品牌视觉探索",
+      "english": "Abstract brand visual exploration",
+      "category": "视觉设计",
+      "description": "抽象品牌视觉探索，根据模板变量生成图像。",
+      "tags": [
+        "视觉设计",
+        "Midjourney V8.1"
+      ],
+      "model": "midjourney-v8.1",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "midjourney-parameters",
+        "midjourney-versions"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "使用入口": "Midjourney Imagine",
+        "提示词后缀": "--ar 4:5 --v 8.1"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "视觉主题",
+          "zh": "折叠铝片",
+          "en": "folded aluminum sheets"
+        }
+      ],
+      "text": {
+        "zh": "{{subject}}，现代主义抽象品牌主视觉，清晰几何关系、克制单色、强负空间、平面与立体交错 --ar 4:5 --v 8.1",
+        "en": "{{subject}}, modernist abstract brand key visual, crisp geometric relationships, restrained monochrome palette, strong negative space, interplay of flat and spatial forms --ar 4:5 --v 8.1"
+      },
+      "limits": "此模板明确使用 V8.1 文生图模式，参数放在末尾；不是像素级编辑。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-CHA-001",
+      "title": "角色多角度模卡",
+      "english": "Character multi-view sheet",
+      "category": "角色一致性",
+      "description": "角色多角度模卡，按参考图及模板变量执行。",
+      "tags": [
+        "角色一致性",
+        "Nano Banana Pro"
+      ],
+      "model": "gemini-3-pro-image",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nbpro"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-3-pro-image",
+        "response_format.type": "image"
+      },
+      "variables": [],
+      "text": {
+        "zh": "基于参考角色生成同一角色三视图：正面、侧面、背面。统一尺度、服装、发型、脸部结构和材质，平视相机、同一地面线、简洁中性背景。每个视图之间有足够空隙。",
+        "en": "Create front, side and rear views of the same reference character. Keep scale, outfit, hair, face structure and material consistent. Use eye-level camera, shared ground line and neutral background, with adequate gaps between views."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-CHA-002",
+      "title": "人物表情变化",
+      "english": "Expression edit",
+      "category": "角色一致性",
+      "description": "人物表情变化，按参考图及模板变量执行。",
+      "tags": [
+        "角色一致性",
+        "Nano Banana 2.1"
+      ],
+      "model": "gemini-nano-banana-2.1",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb21"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-2.1",
+        "response_format.type": "image"
+      },
+      "variables": [
+        {
+          "id": "expression",
+          "label": "表情",
+          "zh": "自然微笑",
+          "en": "natural smile"
+        }
+      ],
+      "text": {
+        "zh": "仅改变参考人物表情为{{expression}}，保持脸型、五官比例、发型、肤色、头部角度、机位及光照不变；嘴部及眼部变化符合自然面部肌肉运动。",
+        "en": "Change only the reference person’s expression to a {{expression}}. Preserve facial proportions, hairstyle, skin tone, head angle, camera and light. Make mouth and eye movement anatomically plausible."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-CHA-003",
+      "title": "同一角色场景迁移",
+      "english": "Character relocation",
+      "category": "角色一致性",
+      "description": "同一角色场景迁移，按参考图及模板变量执行。",
+      "tags": [
+        "角色一致性",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3"
+      ],
+      "references": [
+        "待编辑原图",
+        "场景参考"
+      ],
+      "referencesEn": [
+        "source image",
+        "scene reference"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image"
+      },
+      "variables": [],
+      "text": {
+        "zh": "图1为唯一角色身份与服装参考；图2为环境、构图和照明参考。保持角色五官、头身比例及服装细节，合理适配图2环境光，不混入图2人物身份。",
+        "en": "Image 1 is the sole character identity and clothing source; image 2 provides environment, composition and light. Retain facial features, proportions and outfit while adapting ambient lighting; do not import identity from image 2."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-ART-001",
+      "title": "复古动画概念图",
+      "english": "Retro animation concept",
+      "category": "艺术创作",
+      "description": "复古动画概念图，根据模板变量生成图像。",
+      "tags": [
+        "艺术创作",
+        "Midjourney V8.1"
+      ],
+      "model": "midjourney-v8.1",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "midjourney-parameters",
+        "midjourney-versions"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "使用入口": "Midjourney Imagine",
+        "提示词后缀": "--ar 4:5 --v 8.1"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "主体",
+          "zh": "小型探险机器人",
+          "en": "small explorer robot"
+        }
+      ],
+      "text": {
+        "zh": "{{subject}}，复古手绘动画概念设计，干净轮廓线、赛璐璐色块、轻微纸张纹理、明确剪影与有限色板 --ar 4:5 --v 8.1",
+        "en": "{{subject}}, retro hand-drawn animation concept, clean linework, cel-color blocks, subtle paper texture, readable silhouette and limited palette --ar 4:5 --v 8.1"
+      },
+      "limits": "此模板明确使用 V8.1 文生图模式，参数放在末尾；不是像素级编辑。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-ART-002",
+      "title": "微缩模型世界",
+      "english": "Miniature diorama",
+      "category": "艺术创作",
+      "description": "微缩模型世界，根据模板变量生成图像。",
+      "tags": [
+        "艺术创作",
+        "FLUX.2 [pro]"
+      ],
+      "model": "flux-2-pro",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "bfl-flux2",
+        "bfl-endpoints"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "端点": "POST /v1/flux-2-pro"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "主题",
+          "zh": "雨后街角书店",
+          "en": "a bookshop on a rainy street corner"
+        }
+      ],
+      "text": {
+        "zh": "{{subject}}的手工微缩场景，真实模型材质、精细缩尺物件，近距离移轴摄影感，柔和漫射光，局部清晰并自然过渡至浅景深。",
+        "en": "A handcrafted miniature diorama of {{subject}}, believable model materials and fine scale details, close tilt-shift photography aesthetic, soft diffuse lighting, a sharp focal plane with natural shallow-depth falloff."
+      },
+      "limits": "使用 FLUX.2 对应端点；以正向描述为主，不设置 negative_prompt。参考图字段按服务商接口核验。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SPA-001",
+      "title": "室内软装替换",
+      "english": "Interior furnishing replacement",
+      "category": "空间设计",
+      "description": "室内软装替换，按参考图及模板变量执行。",
+      "tags": [
+        "空间设计",
+        "Seedream 4.5"
+      ],
+      "model": "doubao-seedream-4-5-251128",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "ark-seed-guide",
+        "ark-seed45",
+        "ark-image-api"
+      ],
+      "references": [
+        "待编辑原图",
+        "参考图"
+      ],
+      "referencesEn": [
+        "source image",
+        "reference image"
+      ],
+      "parameters": {
+        "端点": "POST /api/v3/images/generations",
+        "model": "doubao-seedream-4-5-251128",
+        "image": "按参考图顺序传入数组"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "家具",
+          "zh": "沙发",
+          "en": "sofa"
+        }
+      ],
+      "text": {
+        "zh": "图1为原室内，图2为{{subject}}参考。仅替换该家具，保留建筑结构、门窗、地面和相机视角，匹配真实尺寸、透视、环境光及接触阴影。",
+        "en": "Image 1 is the existing interior; image 2 is the reference {{subject}}. Replace only that furniture, retaining architecture, openings, floor and camera view. Match real-world scale, perspective, ambient light and contact shadows."
+      },
+      "limits": "生成结果需人工检查；提示词不保证像素级一致性。参数仅适用于所注明模型及渠道。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-SPA-002",
+      "title": "建筑外观摄影",
+      "english": "Architectural exterior",
+      "category": "空间设计",
+      "description": "建筑外观摄影，根据模板变量生成图像。",
+      "tags": [
+        "空间设计",
+        "FLUX.2 [max]"
+      ],
+      "model": "flux-2-max",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "bfl-flux2",
+        "bfl-endpoints"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "端点": "POST /v1/flux-2-max"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "建筑",
+          "zh": "极简低层美术馆",
+          "en": "minimalist low-rise gallery"
+        }
+      ],
+      "text": {
+        "zh": "{{subject}}，专业建筑摄影，移轴镜头感、竖线垂直、平衡透视，阴天柔和漫射光，真实材料接缝与尺度，简洁的街道前景。",
+        "en": "{{subject}}, professional architectural photography with a tilt-shift lens aesthetic, straight verticals, balanced perspective, soft overcast daylight, realistic material joints and scale, quiet street foreground."
+      },
+      "limits": "使用 FLUX.2 对应端点；以正向描述为主，不设置 negative_prompt。参考图字段按服务商接口核验。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-ADV-001",
+      "title": "商业海报图层拆解",
+      "english": "Raster layer decomposition",
+      "category": "高级模型玩法",
+      "description": "商业海报图层拆解，按参考图及模板变量执行。",
+      "tags": [
+        "高级模型玩法",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3",
+        "gemini-layers"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image",
+        "generation_config.thinking_level": "high",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K",
+        "response_format.background": "auto"
+      },
+      "variables": [],
+      "text": {
+        "zh": "将输入海报拆为独立的全画布栅格图层：干净背景、主体、装饰、文字。按合成顺序输出，前景层使用真实透明背景并保持原始位置及尺度，背景遮挡处自然补全。",
+        "en": "Decompose the poster into separate full-canvas raster layers: clean background, subject, decoration and text. Return in compositing order, using true transparency for foreground layers with original positions and scale. Reconstruct occluded background plausibly."
+      },
+      "limits": "输出栅格图层，不等于可编辑文字或原生 PSD；遮挡区域为推测重建。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-ADV-002",
+      "title": "服装深度预测",
+      "english": "Garment depth prediction",
+      "category": "高级模型玩法",
+      "description": "服装深度预测，按参考图及模板变量执行。",
+      "tags": [
+        "高级模型玩法",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3",
+        "gemini-depth"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image",
+        "generation_config.thinking_level": "high",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K"
+      },
+      "variables": [],
+      "text": {
+        "zh": "预测可见服装曲面的灰度深度图，近处为亮、远处为暗，表现自然连续的曲率及褶皱。排除颜色、印花、反光与阴影影响，仅输出深度可视化。",
+        "en": "Predict a grayscale depth visualization of the visible garment surface, brighter for nearer areas and darker for farther ones, showing continuous curvature and folds. Exclude effects of color, pattern, reflections and shadows; output depth visualization only."
+      },
+      "limits": "预测结果不是测量深度，不可当作精确三维几何。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-ADV-003",
+      "title": "服装表面法线预测",
+      "english": "Garment normal prediction",
+      "category": "高级模型玩法",
+      "description": "服装表面法线预测，按参考图及模板变量执行。",
+      "tags": [
+        "高级模型玩法",
+        "Nano Banana 3"
+      ],
+      "model": "gemini-nano-banana-3",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "gemini-images",
+        "gemini-nb3",
+        "gemini-normals"
+      ],
+      "references": [
+        "待编辑原图"
+      ],
+      "referencesEn": [
+        "source image"
+      ],
+      "parameters": {
+        "端点": "POST /v1beta/interactions",
+        "model": "gemini-nano-banana-3",
+        "response_format.type": "image",
+        "generation_config.thinking_level": "high",
+        "response_format.mime_type": "image/png",
+        "response_format.image_size": "2K"
+      },
+      "variables": [],
+      "text": {
+        "zh": "预测可见服装表面的相机空间 RGB 法线图，表达褶皱、曲率和表面朝向，不保留材质颜色、印花、阴影或光泽。仅输出法线可视化。",
+        "en": "Predict a camera-space RGB surface-normal visualization of the visible garment, conveying folds, curvature and surface orientation. Omit material color, prints, shadows and sheen. Output only the normal visualization."
+      },
+      "limits": "预测结果不是标定法线或精确 UV 数据。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "XC-ADV-004",
+      "title": "透明产品素材生成",
+      "english": "Transparent product asset",
+      "category": "高级模型玩法",
+      "description": "透明产品素材生成，根据模板变量生成图像。",
+      "tags": [
+        "高级模型玩法",
+        "Seedream 5.5"
+      ],
+      "model": "doubao-seedream-5-5-261028",
+      "version": "1.0.0",
+      "license": "许可证待确认",
+      "status": "待生图实测",
+      "sources": [
+        "ark-image-api",
+        "ark-seed55"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "referencesEn": [
+        "No reference image required."
+      ],
+      "parameters": {
+        "端点": "POST /api/v3/images/generations",
+        "model": "doubao-seedream-5-5-261028",
+        "background": "transparent",
+        "output_format": "png",
+        "size": "2K"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "对象",
+          "zh": "磨砂玻璃香水瓶",
+          "en": "frosted glass perfume bottle"
+        }
+      ],
+      "text": {
+        "zh": "生成独立的{{subject}}商业素材，保留真实材质和边缘半透明度，完整展示主体，输出真实透明 RGBA 图片。",
+        "en": "Generate a standalone commercial asset of a {{subject}}, with realistic materials and partial edge transparency, fully visible on a true transparent RGBA image."
+      },
+      "limits": "须使用明确支持 RGBA 的 Seedream 5.5 渠道并检查实际 Alpha。具体接口配置按渠道文档核验。",
+      "evaluation": [
+        "指令遵循",
+        "主体细节",
+        "输出用途适配"
+      ],
+      "author": "XC-Prompt editorial draft",
+      "reviewStatus": "pending_review",
+      "documentationCheckedAt": "2026-12-09",
+      "output": "rgba-png",
+      "history": [
+        "1.0.0 · 导入种子资源包，待生图实测"
+      ]
+    },
+    {
+      "id": "product-studio",
+      "title": "商品主图 · 白底棚拍",
+      "english": "Product studio packshot",
+      "category": "商业摄影",
+      "description": "从单张商品图制作电商主图，保留实物外形、标识和配色。",
+      "tags": [
+        "电商",
+        "白底",
+        "产品摄影"
+      ],
+      "model": "gpt-image-1.5",
+      "version": "1.0.0",
+      "license": "未声明开放许可",
+      "status": "待图像实测",
+      "sources": [
+        "openai-images",
+        "openai-model"
+      ],
+      "references": [
+        "图 1 · 商品实拍。以此为外形、材质、结构和可见印刷的唯一依据。"
+      ],
+      "parameters": {
+        "端点": "POST /v1/images/edits",
+        "model": "gpt-image-1.5",
+        "size": "1024x1024",
+        "quality": "high"
+      },
+      "variables": [
+        {
+          "id": "product",
+          "label": "商品",
+          "zh": "磨砂玻璃精华瓶",
+          "en": "a frosted glass serum bottle"
+        },
+        {
+          "id": "light",
+          "label": "灯光",
+          "zh": "左前方的大型柔光箱",
+          "en": "a large softbox to the front left"
+        }
+      ],
+      "text": {
+        "zh": "使用图 1 的{{product}}制作正方形电商主图。只替换拍摄环境，保留商品形状、比例、盖口、材质、颜色和清晰可见的印刷。用{{light}}塑造柔和高光。商品居中直立，使用无缝纯白背景和自然接触阴影，四周留出充足裁切空间。不要添加道具、水印或参考图里不存在的文字。",
+        "en": "Use image 1 to make a square e-commerce packshot of {{product}}. Replace only the shooting environment. Preserve the item's shape, proportions, closure, material, color, and legible printing. Light it with {{light}} to create soft highlights. Keep the product upright and centered on seamless white with a natural contact shadow and generous crop margins. Add no props, watermarks, or text absent from the reference."
+      },
+      "limits": "生成后对照原图检查标签字形、瓶盖和轮廓。商品合规图仍需要人工复核。",
+      "history": [
+        "1.0.0 · 首版双语模板"
+      ]
+    },
+    {
+      "id": "fashion-background",
+      "title": "服装大片 · 更换环境",
+      "english": "Fashion environment edit",
+      "category": "图像编辑",
+      "description": "用人物图锁定服装与姿势，从第二张参考图提取场景和光线。",
+      "tags": [
+        "服装",
+        "换背景",
+        "多参考图"
+      ],
+      "model": "gemini-3.1-flash-image",
+      "version": "1.0.0",
+      "license": "未声明开放许可",
+      "status": "待图像实测",
+      "sources": [
+        "gemini-images",
+        "gemini-model"
+      ],
+      "references": [
+        "图 1 · 人物与服装实拍。以此为人物、姿势、服装和配饰依据。",
+        "图 2 · 环境参考。仅提取空间、光线与色调。"
+      ],
+      "parameters": {
+        "API": "Gemini generateContent",
+        "model": "gemini-3.1-flash-image",
+        "generationConfig.responseModalities": "[\"IMAGE\"]",
+        "generationConfig.imageConfig.aspectRatio": "4:5"
+      },
+      "variables": [
+        {
+          "id": "scene",
+          "label": "新环境",
+          "zh": "阴天的浅灰混凝土庭院",
+          "en": "a pale concrete courtyard on an overcast day"
+        },
+        {
+          "id": "garment",
+          "label": "服装细节",
+          "zh": "外套的缝线、口袋与下摆长度",
+          "en": "the jacket seams, pockets, and hem length"
+        }
+      ],
+      "text": {
+        "zh": "以图 1 的人物为主角，只把环境替换为{{scene}}。图 2 仅用于参考背景材质、照明方向和色调。保留图 1 的构图、姿势、人物轮廓和{{garment}}。重新匹配环境光与接触阴影。输出一张竖幅时尚大片，检查边缘融合。",
+        "en": "Keep the subject from image 1 and replace only the environment with {{scene}}. Use image 2 solely for background materials, light direction, and palette. Preserve framing, pose, silhouette, and {{garment}} from image 1. Match ambient light and contact shadows to the new setting. Produce one vertical editorial image with clean edges."
+      },
+      "limits": "请使用有权处理的人物照片。换景完成后检查织物纹理、标识和发丝边缘。",
+      "history": [
+        "1.0.0 · 首版双语模板"
+      ]
+    },
+    {
+      "id": "campaign-key-visual",
+      "title": "品牌海报 · 主视觉构图",
+      "english": "Campaign key visual",
+      "category": "图像生成",
+      "description": "制作带文字留白的广告主视觉，可在排版软件中完成正式文案。",
+      "tags": [
+        "海报",
+        "品牌",
+        "留白"
+      ],
+      "model": "gpt-image-1.5",
+      "version": "1.0.0",
+      "license": "未声明开放许可",
+      "status": "待图像实测",
+      "sources": [
+        "openai-images",
+        "openai-model"
+      ],
+      "references": [
+        "无需参考图。"
+      ],
+      "parameters": {
+        "端点": "POST /v1/images/generations",
+        "model": "gpt-image-1.5",
+        "size": "1024x1536",
+        "quality": "high"
+      },
+      "variables": [
+        {
+          "id": "subject",
+          "label": "画面主体",
+          "zh": "一只钴蓝玻璃香水瓶",
+          "en": "a cobalt glass perfume bottle"
+        },
+        {
+          "id": "surface",
+          "label": "背景材料",
+          "zh": "浅银色拉丝金属",
+          "en": "pale brushed aluminum"
+        }
+      ],
+      "text": {
+        "zh": "设计一张竖幅品牌主视觉。把{{subject}}置于画面右下方，背景为{{surface}}。使用硬质侧光、清晰阴影和有限色彩突出材质。上方三分之一保留干净的低对比空间，便于后续放置标题。在左下角为小字预留空间。画面内不生成文字、字母、标识或边框。",
+        "en": "Create a vertical campaign key visual. Place {{subject}} in the lower right against {{surface}}. Use hard side lighting, crisp shadows, and a limited palette to highlight material. Keep the top third quiet and low-contrast for a headline, with room for small copy in the lower left. Render no lettering, logo, or frame."
+      },
+      "limits": "最终文字与品牌标识建议在排版软件中叠加。",
+      "history": [
+        "1.0.0 · 首版双语模板"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "gpt-image-1.5",
+      "title": "GPT Image 1.5",
+      "english": "GPT Image",
+      "category": "图像模型",
+      "description": "OpenAI 的图像生成与编辑模型，可通过 Images API 使用。",
+      "tags": [
+        "OpenAI",
+        "生成",
+        "编辑"
+      ],
+      "provider": "OpenAI",
+      "version": "1.5",
+      "license": "OpenAI 服务条款",
+      "status": "历史版本",
+      "sources": [
+        "openai-model",
+        "openai-images"
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-image",
+      "title": "Nano Banana 2",
+      "english": "Gemini 3.1 Flash Image",
+      "category": "图像模型",
+      "description": "Google 的原生 Gemini 图像模型，支持图像生成与多轮编辑。",
+      "tags": [
+        "Google",
+        "Gemini",
+        "多参考图"
+      ],
+      "provider": "Google",
+      "version": "3.1",
+      "license": "Gemini API 服务条款",
+      "status": "官方条目",
+      "sources": [
+        "gemini-model",
+        "gemini-images"
+      ]
+    },
+    {
+      "id": "gemini-nano-banana-3",
+      "title": "Nano Banana 3",
+      "version": "3",
+      "provider": "Google",
+      "apiModelId": "gemini-nano-banana-3",
+      "license": "Gemini API 服务条款",
+      "description": "支持原生透明 PNG、可提示的主体分割、图层拆解与稠密视觉预测。",
+      "capabilities": [
+        "图像生成",
+        "图像编辑",
+        "原生 Alpha",
+        "主体分割",
+        "图层拆解",
+        "稠密视觉预测"
+      ],
+      "sources": [
+        "gemini-nb3",
+        "gemini-images"
+      ],
+      "channel": "Gemini Interactions API v1beta",
+      "english": "Nano Banana 3",
+      "category": "图像模型",
+      "status": "官方条目",
+      "tags": [
+        "Google",
+        "图像生成",
+        "图像编辑",
+        "原生 Alpha",
+        "主体分割",
+        "图层拆解",
+        "稠密视觉预测"
+      ]
+    },
+    {
+      "id": "gemini-nano-banana-2.1",
+      "title": "Nano Banana 2.1",
+      "version": "2.1",
+      "provider": "Google",
+      "apiModelId": "gemini-nano-banana-2.1",
+      "license": "Gemini API 服务条款",
+      "description": "适合高频生成及多轮图像编辑。",
+      "capabilities": [
+        "图像生成",
+        "图像编辑"
+      ],
+      "sources": [
+        "gemini-nb21",
+        "gemini-images"
+      ],
+      "channel": "Gemini Interactions API v1beta",
+      "english": "Nano Banana 2.1",
+      "category": "图像模型",
+      "status": "官方条目",
+      "tags": [
+        "Google",
+        "图像生成",
+        "图像编辑"
+      ]
+    },
+    {
+      "id": "gpt-image-2.6-flare",
+      "title": "GPT-Image-2.6 Flare",
+      "version": "2.6",
+      "provider": "OpenAI",
+      "apiModelId": "gpt-image-2.6-flare",
+      "license": "OpenAI 服务条款",
+      "description": "适合快速迭代、图像生成和带标注的局部编辑。",
+      "capabilities": [
+        "图像生成",
+        "图像编辑",
+        "标注辅助编辑"
+      ],
+      "sources": [
+        "openai-flare",
+        "openai-images"
+      ],
+      "channel": "OpenAI Images API",
+      "english": "GPT-Image-2.6 Flare",
+      "category": "图像模型",
+      "status": "官方条目",
+      "tags": [
+        "OpenAI",
+        "图像生成",
+        "图像编辑",
+        "标注辅助编辑"
+      ]
+    },
+    {
+      "id": "gemini-3-pro-image",
+      "title": "Nano Banana Pro",
+      "version": "3 Pro",
+      "provider": "Google",
+      "apiModelId": "gemini-3-pro-image",
+      "license": "Gemini API 服务条款",
+      "description": "用于复杂指令、品牌一致性与多参考图编辑。",
+      "capabilities": [
+        "图像生成",
+        "图像编辑"
+      ],
+      "sources": [
+        "gemini-nbpro",
+        "gemini-images"
+      ],
+      "channel": "Gemini Interactions API v1beta",
+      "english": "Nano Banana Pro",
+      "category": "图像模型",
+      "status": "官方条目",
+      "tags": [
+        "Google",
+        "图像生成",
+        "图像编辑"
+      ]
+    },
+    {
+      "id": "doubao-seedream-4-5-251128",
+      "title": "Seedream 4.5",
+      "version": "4.5",
+      "provider": "ByteDance",
+      "apiModelId": "doubao-seedream-4-5-251128",
+      "license": "火山引擎 API 服务条款",
+      "description": "支持参考图编辑和多图输入，常用于商品与视觉设计场景。",
+      "capabilities": [
+        "图像生成",
+        "图像编辑"
+      ],
+      "sources": [
+        "ark-seed45",
+        "ark-image-api"
+      ],
+      "channel": "火山方舟 Images API",
+      "english": "Seedream 4.5",
+      "category": "图像模型",
+      "status": "官方条目",
+      "tags": [
+        "ByteDance",
+        "图像生成",
+        "图像编辑"
+      ]
+    },
+    {
+      "id": "flux-2-max",
+      "title": "FLUX.2 Max",
+      "version": "2",
+      "provider": "Black Forest Labs",
+      "license": "Black Forest Labs API 服务条款",
+      "description": "FLUX.2 系列图像模型，适用于细节密集和多参考图任务。",
+      "capabilities": [
+        "图像生成",
+        "图像编辑",
+        "多参考图"
+      ],
+      "sources": [
+        "bfl-flux2",
+        "bfl-endpoints"
+      ],
+      "channel": "POST /v1/flux-2-max · BFL API",
+      "english": "FLUX.2 Max",
+      "category": "图像模型",
+      "status": "官方条目",
+      "tags": [
+        "Black Forest Labs",
+        "图像生成",
+        "图像编辑",
+        "多参考图"
+      ]
+    },
+    {
+      "id": "flux-2-pro",
+      "title": "FLUX.2 Pro",
+      "version": "2",
+      "provider": "Black Forest Labs",
+      "license": "Black Forest Labs API 服务条款",
+      "description": "支持图像生成、编辑和多参考图，使用正向描述。",
+      "capabilities": [
+        "图像生成",
+        "图像编辑",
+        "多参考图"
+      ],
+      "sources": [
+        "bfl-flux2",
+        "bfl-endpoints"
+      ],
+      "channel": "POST /v1/flux-2-pro · BFL API",
+      "english": "FLUX.2 Pro",
+      "category": "图像模型",
+      "status": "官方条目",
+      "tags": [
+        "Black Forest Labs",
+        "图像生成",
+        "图像编辑",
+        "多参考图"
+      ]
+    },
+    {
+      "id": "midjourney-v8.1",
+      "title": "Midjourney V8.1",
+      "version": "8.1",
+      "provider": "Midjourney",
+      "license": "Midjourney 服务条款",
+      "description": "通过 --v 8.1 选用的历史版本，适用于这批文生图模板。",
+      "status": "历史版本",
+      "capabilities": [
+        "图像生成",
+        "Raw 模式"
+      ],
+      "sources": [
+        "midjourney-versions",
+        "midjourney-parameters"
+      ],
+      "channel": "Midjourney Imagine",
+      "english": "Midjourney V8.1",
+      "category": "图像模型",
+      "tags": [
+        "Midjourney",
+        "图像生成",
+        "Raw 模式"
+      ]
+    },
+    {
+      "id": "gpt-image-2.6-sunburst",
+      "title": "GPT-Image-2.6 Sunburst",
+      "version": "2.6",
+      "provider": "OpenAI",
+      "apiModelId": "gpt-image-2.6-sunburst",
+      "license": "OpenAI 服务条款",
+      "description": "适合需要控制画面细节、排版和局部编辑的任务。",
+      "capabilities": [
+        "图像生成",
+        "图像编辑",
+        "标注辅助编辑"
+      ],
+      "sources": [
+        "openai-sunburst",
+        "openai-images"
+      ],
+      "channel": "OpenAI Images API",
+      "english": "GPT-Image-2.6 Sunburst",
+      "category": "图像模型",
+      "status": "官方条目",
+      "tags": [
+        "OpenAI",
+        "图像生成",
+        "图像编辑",
+        "标注辅助编辑"
+      ]
+    },
+    {
+      "id": "doubao-seedream-5-5-261028",
+      "title": "Seedream 5.5",
+      "version": "5.5",
+      "provider": "ByteDance",
+      "apiModelId": "doubao-seedream-5-5-261028",
+      "license": "火山引擎 API 服务条款",
+      "description": "支持多轮编辑、图层拆解和原生 RGBA 图像输出。",
+      "capabilities": [
+        "图像生成",
+        "图像编辑",
+        "原生 Alpha",
+        "图层拆解"
+      ],
+      "sources": [
+        "ark-seed55",
+        "ark-image-api"
+      ],
+      "channel": "火山方舟 Images API",
+      "english": "Seedream 5.5",
+      "category": "图像模型",
+      "status": "官方条目",
+      "tags": [
+        "ByteDance",
+        "图像生成",
+        "图像编辑",
+        "原生 Alpha",
+        "图层拆解"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "visual-brief-review",
+      "title": "视觉简报检查",
+      "english": "Visual Brief Review",
+      "category": "创作流程",
+      "description": "审核图像生成或编辑简报，将参考图角色、保留项、变更项和验收标准写成结构化清单。",
+      "tags": [
+        "视觉简报",
+        "参考图",
+        "检查清单"
+      ],
+      "version": "1.0.0",
+      "license": "未声明开放许可",
+      "status": "首版",
+      "sources": [
+        "agent-skills"
+      ],
+      "compatibility": "支持 Agent Skills 的客户端。纯 Markdown，无脚本或运行时依赖。",
+      "install": "解压 ZIP，将 visual-brief-review 文件夹放入客户端支持的 Skills 目录，再按客户端文档启用。"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "ecommerce-packshot-flow",
+      "title": "电商主图 · 从实拍到验收",
+      "english": "Packshot production workflow",
+      "category": "商业摄影",
+      "description": "把参考图整理、生成和商品一致性检查串成可执行流程。",
+      "tags": [
+        "电商",
+        "商品",
+        "验收"
+      ],
+      "version": "1.0.0",
+      "license": "未声明开放许可",
+      "status": "待图像实测",
+      "sources": [
+        "openai-images"
+      ],
+      "related": [
+        "product-studio"
+      ],
+      "steps": [
+        "选一张轮廓清晰、标识可见的实拍，记录材质和必须保留的商品细节。",
+        "打开商品主图提示词，替换商品与灯光变量，将实拍作为图 1，用图像编辑模式生成。",
+        "并排对照轮廓、比例、色彩、印刷和阴影。若需要修改，每轮只调整一类差异。",
+        "在导出前按投放平台要求审核像素、裁切空间和白底。"
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "id": "image-api-guide",
+      "title": "OpenAI 图像生成指南",
+      "english": "Image generation guide",
+      "category": "官方文档",
+      "description": "查阅 Images API 的图像生成、参考图编辑及输出参数。",
+      "tags": [
+        "OpenAI",
+        "API",
+        "编辑"
+      ],
+      "version": "在线文档",
+      "license": "原站条款",
+      "status": "官方来源",
+      "sources": [
+        "openai-images"
+      ]
+    },
+    {
+      "id": "gemini-image-guide",
+      "title": "Gemini 图像生成指南",
+      "english": "Gemini image generation guide",
+      "category": "官方文档",
+      "description": "查阅 Gemini 图像生成、图片输入和多轮编辑的官方示例。",
+      "tags": [
+        "Google",
+        "API",
+        "参考图"
+      ],
+      "version": "在线文档",
+      "license": "原站条款",
+      "status": "官方来源",
+      "sources": [
+        "gemini-images"
+      ]
+    },
+    {
+      "id": "agent-skills-spec",
+      "title": "Agent Skills 开放规范",
+      "english": "Agent Skills specification",
+      "category": "官方规范",
+      "description": "了解 SKILL.md、元数据与技能目录的标准结构。",
+      "tags": [
+        "Skills",
+        "Markdown",
+        "规范"
+      ],
+      "version": "在线文档",
+      "license": "原站条款",
+      "status": "官方来源",
+      "sources": [
+        "agent-skills"
+      ]
+    }
+  ]
+}

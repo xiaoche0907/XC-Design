@@ -10,6 +10,8 @@ const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".md": "text/plain; charset=utf-8",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".mp4": "video/mp4",
@@ -17,6 +19,7 @@ const mimeTypes = {
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
+  ".zip": "application/zip",
 };
 
 function send(response, statusCode, body, contentType = "text/plain; charset=utf-8") {
@@ -27,7 +30,12 @@ function send(response, statusCode, body, contentType = "text/plain; charset=utf
 const server = http.createServer((request, response) => {
   const requestUrl = new URL(request.url, `http://${host}:${port}`);
   const decodedPath = decodeURIComponent(requestUrl.pathname);
-  const normalizedPath = decodedPath === "/" ? "/index.html" : decodedPath;
+  if (decodedPath === "/prompt") {
+    response.writeHead(308, { Location: `/prompt/${requestUrl.search}` });
+    response.end();
+    return;
+  }
+  const normalizedPath = decodedPath.endsWith("/") ? `${decodedPath}index.html` : decodedPath;
   const filePath = path.normalize(path.join(root, normalizedPath));
 
   if (!filePath.startsWith(root)) {
