@@ -2,6 +2,8 @@
   "name": "cyruschen213-github-io",
   "private": true,
   "scripts": {
+    "build": "node --check prompt/library.js && node scripts/build-prompt.mjs",
+    "import:prompts": "node scripts/import-prompts.mjs",
     "dev": "node dev-server.js"
   }
 }

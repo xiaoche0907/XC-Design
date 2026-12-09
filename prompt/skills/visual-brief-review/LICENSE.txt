@@ -1,0 +1,2 @@
+This skill is distributed for inspection and use through XC-Prompt.
+No open-source redistribution license has been declared.
